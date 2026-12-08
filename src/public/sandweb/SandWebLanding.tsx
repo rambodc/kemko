@@ -95,7 +95,7 @@ export default function SandWebLanding({ navigate }: { navigate: Navigate }) {
           </ul>
         </div>
         <div className="sw-tote">
-          <img src={sandwebMedia.tote} alt={sandwebMedia.toteAlt} width={1024} height={1024} fetchPriority="high" />
+          <img src={sandwebMedia.tote} srcSet={sandwebMedia.toteSrcSet} sizes={sandwebMedia.toteSizes} alt={sandwebMedia.toteAlt} width={1024} height={1024} fetchPriority="high" />
         </div>
       </div>
     </section>
@@ -122,7 +122,7 @@ export default function SandWebLanding({ navigate }: { navigate: Navigate }) {
         <div className="sw-steps">{sandwebSteps.map((step, index) => <article key={step.title}>
           <div className="sw-step-media">
             <span className="sw-step-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <img src={step.image} alt={step.alt} loading="lazy" width={1200} height={675} />
+            <img src={step.image} srcSet={step.srcSet} sizes="(max-width: 900px) 100vw, 33vw" alt={step.alt} loading="lazy" width={1200} height={675} />
           </div>
           <div className="sw-step-body"><h3>{step.title}</h3><p>{step.copy}</p></div>
         </article>)}</div>

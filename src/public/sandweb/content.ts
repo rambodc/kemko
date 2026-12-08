@@ -11,6 +11,8 @@ export const sandwebMedia = {
   posterSmall: sandControlMedia.posterSmall,
   posterAlt: "Well cutaway showing a sand control treatment moving through the formation",
   tote: "/images/products/sandweb-tote.webp",
+  toteSrcSet: "/images/products/sandweb-tote-640.webp 640w, /images/products/sandweb-tote.webp 1024w",
+  toteSizes: "(max-width: 900px) 80vw, 460px",
   toteAlt: "Green Kemko SandWeb sand-consolidation tote in a galvanized cage",
 };
 
@@ -44,9 +46,9 @@ export const sandwebSections = [
 ] as const;
 
 export const sandwebSteps = [
-  { title: "The hidden cost of sand", copy: "As fluid flows to the wellbore, it carries sand and fines that disperse in the fluid and either plug the pore throats in the formation or travel to surface, wearing down pumps and chokes, forcing cleanouts and cutting production.", image: "/images/sandweb/step-sand.webp", alt: "Close-up of sand grains with oil flowing through a connected sand pack" },
-  { title: "SandWeb changes the charge", copy: "Pumped into an existing well as part of a stimulation package, or with the frac fluid, SandWeb surrounds each grain to increase the friction between sand particles. Instead of dispersing, the particles are consolidated into a web while minimizing the chemical impact on reservoir permeability.", image: "/images/sandweb/step-well.webp", alt: "Well cutaway with a sand control treatment moving down the wellbore into the reservoir" },
-  { title: "Sand stays down. Oil flows.", copy: "The well can produce at its maximum potential. Oil flows freely through a stable, connected sand pack, with up to 90% less sand flowback, less equipment wear, fewer cleanouts and more production.", image: "/images/sandweb/step-flow.webp", alt: "Perforated liner in fractured rock with oil flowing through a stable sand pack" },
+  { title: "The hidden cost of sand", copy: "As fluid flows to the wellbore, it carries sand and fines that disperse in the fluid and either plug the pore throats in the formation or travel to surface, wearing down pumps and chokes, forcing cleanouts and cutting production.", image: "/images/sandweb/step-sand.webp", srcSet: "/images/sandweb/step-sand-640.webp 640w, /images/sandweb/step-sand.webp 1200w", alt: "Close-up of sand grains with oil flowing through a connected sand pack" },
+  { title: "SandWeb changes the charge", copy: "Pumped into an existing well as part of a stimulation package, or with the frac fluid, SandWeb surrounds each grain to increase the friction between sand particles. Instead of dispersing, the particles are consolidated into a web while minimizing the chemical impact on reservoir permeability.", image: "/images/sandweb/step-well.webp", srcSet: "/images/sandweb/step-well-640.webp 640w, /images/sandweb/step-well.webp 1200w", alt: "Well cutaway with a sand control treatment moving down the wellbore into the reservoir" },
+  { title: "Sand stays down. Oil flows.", copy: "The well can produce at its maximum potential. Oil flows freely through a stable, connected sand pack, with up to 90% less sand flowback, less equipment wear, fewer cleanouts and more production.", image: "/images/sandweb/step-flow.webp", srcSet: "/images/sandweb/step-flow-640.webp 640w, /images/sandweb/step-flow.webp 1200w", alt: "Perforated liner in fractured rock with oil flowing through a stable sand pack" },
 ] as const;
 
 export const sandwebBenefits = [

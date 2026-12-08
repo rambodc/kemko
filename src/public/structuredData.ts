@@ -165,10 +165,9 @@ export function buildStructuredData({
       name: `${site.name} oilfield chemicals`,
       description: route.description,
       url,
-      itemListElement: categories.map((category, index) => ({
+      itemListElement: categories.map((category) => ({
         "@type": "OfferCatalog",
         name: category.name,
-        position: index + 1,
         url: `${url}#${category.slug}`,
         itemListElement: [{
           "@type": "Offer",

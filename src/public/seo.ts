@@ -3,7 +3,7 @@ import { servicePoints } from "./servicePoints.ts";
 import { buildStructuredData, type SeoFaq, type SeoRouteInput } from "./structuredData.ts";
 import { sandwebProduct } from "./products.ts";
 import { kemkoCategories } from "./kemkoCatalogue.ts";
-import { sandwebFaqs, sandwebService, sandwebVideo } from "./sandweb/content.ts";
+import { sandwebFaqs, sandwebMedia, sandwebService, sandwebVideo } from "./sandweb/content.ts";
 import { sandControlFaqs, sandControlMedia, sandControlService, sandControlVideo } from "./sandcontrol/content.ts";
 
 /** kemko.ca is the canonical host. kemko-ca.web.app serves the same files but every canonical, og:url,
@@ -55,7 +55,7 @@ export const preloadsByPath: Record<string, Preload[]> = {
   ],
   "/operations": [{ href: "/images/kemko/operations-every-stage.webp" }],
   "/chemicals": [{ href: "/images/kemko/chemicals-specialty.webp" }],
-  [sandwebProduct.path]: [{ href: sandwebProduct.image }],
+  [sandwebProduct.path]: [{ href: sandwebMedia.tote, imagesrcset: sandwebMedia.toteSrcSet, imagesizes: sandwebMedia.toteSizes }],
   "/technology": [{ href: "/images/kemko/technology-main.webp" }],
   "/health-safety": [{ href: "/images/kemko/health-safety.webp" }],
   "/sand-control": [{ href: sandControlMedia.poster, imagesrcset: `${sandControlMedia.posterSmall} 960w, ${sandControlMedia.poster} 1920w`, imagesizes: "100vw" }],

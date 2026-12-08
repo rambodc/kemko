@@ -140,6 +140,8 @@ function Logo() {
     <span className="logo">
       <img
         src="/brand/kemko/kemko-logo-header.png"
+        srcSet="/brand/kemko/kemko-logo-header-400.png 400w, /brand/kemko/kemko-logo-header.png 1200w"
+        sizes="132px"
         alt="Kemko"
         width={1200}
         height={370}
