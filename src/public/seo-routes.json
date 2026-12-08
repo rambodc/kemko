@@ -15,7 +15,7 @@
     "description": "Completion, production and stimulation chemistries, water treatment, and drilling fluids, with a collaborative, on-site approach.",
     "h1": "Chemistries for every stage of the well.",
     "pageType": "WebPage",
-    "image": "/images/kemko/systems-3d.png",
+    "image": "/images/kemko/operations-every-stage.webp",
     "breadcrumbs": [
       [
         "Home",
@@ -34,7 +34,7 @@
     "description": "Biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers from Kemko.",
     "h1": "Chemical portfolio.",
     "pageType": "CollectionPage",
-    "image": "/images/kemko/kemko-liquid.jpg",
+    "image": "/images/kemko/chemicals-specialty.webp",
     "breadcrumbs": [
       [
         "Home",
@@ -53,7 +53,7 @@
     "description": "Your local source for custom chemical solutions, with multiple laboratories and scientists, engineers, and field technicians.",
     "h1": "Custom solutions and technical expertise.",
     "pageType": "WebPage",
-    "image": "/images/kemko/technology-3d.png",
+    "image": "/images/kemko/technology-main.webp",
     "breadcrumbs": [
       [
         "Home",
@@ -72,7 +72,7 @@
     "description": "The health and safety of our employees and clients is our top priority, supported by a valid COR certification.",
     "h1": "Health & Safety.",
     "pageType": "WebPage",
-    "image": "/images/kemko/safety-3d.png",
+    "image": "/images/kemko/health-safety.webp",
     "breadcrumbs": [
       [
         "Home",
@@ -91,7 +91,7 @@
     "description": "A close-knit work environment that fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
     "h1": "Careers at Kemko.",
     "pageType": "WebPage",
-    "image": "/images/field-engineers.jpg",
+    "image": "/images/kemko/careers-team.webp",
     "breadcrumbs": [
       [
         "Home",
@@ -110,7 +110,7 @@
     "description": "Kemko service points across Alberta, British Columbia, and Saskatchewan, with published addresses and phone numbers.",
     "h1": "Locations.",
     "pageType": "WebPage",
-    "image": "/images/kemko/locations-western-canada.webp",
+    "image": "/images/kemko/locations-western-canada-v2.webp",
     "breadcrumbs": [
       [
         "Home",
@@ -129,7 +129,7 @@
     "description": "Contact Kemko at (587) 774-2131. Head office: Suite 1900, 635 - 8th Avenue SW, Calgary, AB T2P 3M3.",
     "h1": "Contact Us.",
     "pageType": "ContactPage",
-    "image": "/brand/kemko/kemko-og-1200x630.png",
+    "image": "/images/kemko/contact-globe.webp",
     "breadcrumbs": [
       [
         "Home",

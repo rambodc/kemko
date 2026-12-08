@@ -52,8 +52,8 @@ const publicPages: PublicPage[] = [
     title: headings.operations.lead,
     accent: headings.operations.rest,
     summary: "Completion, production and stimulation chemistries, water treatment, and drilling fluids, with a collaborative, on-site approach.",
-    image: "/images/kemko/systems-3d.png",
-    alt: "Engineered specialty chemistry flowing through a precision wellbore structure",
+    image: "/images/kemko/operations-every-stage.webp",
+    alt: "A thin glowing green wellbore running down through layered rock and out along a long horizontal section",
   },
   {
     path: "/chemicals",
@@ -62,8 +62,8 @@ const publicPages: PublicPage[] = [
     title: headings.chemicals.lead,
     accent: headings.chemicals.rest,
     summary: "Biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers.",
-    image: "/images/kemko/kemko-liquid.jpg",
-    alt: "Deep emerald-green liquid waves representing Kemko specialty chemistry",
+    image: "/images/kemko/chemicals-specialty.webp",
+    alt: "A green liquid splash woven with molecular structures representing Kemko specialty chemistry",
   },
   {
     path: "/technology",
@@ -72,8 +72,8 @@ const publicPages: PublicPage[] = [
     title: headings.technology.lead,
     accent: headings.technology.rest,
     summary: "Your local source for custom chemical solutions, with multiple laboratories and scientists, engineers, and field technicians.",
-    image: "/images/kemko/technology-3d.png",
-    alt: "Advanced laboratory vessels analyzing a luminous green chemistry sample",
+    image: "/images/kemko/technology-main.webp",
+    alt: "A glowing laboratory flask with data lines rising into molecules",
   },
   {
     path: "/health-safety",
@@ -82,8 +82,8 @@ const publicPages: PublicPage[] = [
     title: headings.safety.lead,
     accent: headings.safety.rest,
     summary: "The health and safety of our employees and clients is our top priority, supported by a valid COR certification.",
-    image: "/images/kemko/safety-3d.png",
-    alt: "A luminous protective shield surrounding industrial equipment and chemistry",
+    image: "/images/kemko/health-safety.webp",
+    alt: "A green shield with a hard hat and a drop of fluid, surrounded by protective rings",
   },
   {
     path: "/careers",
@@ -92,8 +92,8 @@ const publicPages: PublicPage[] = [
     title: headings.careers.lead,
     accent: headings.careers.rest,
     summary: "A close-knit work environment that fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
-    image: "/images/field-engineers.jpg",
-    alt: "Two field specialists reviewing operating information beside oil and gas equipment",
+    image: "/images/kemko/careers-team.webp",
+    alt: "A team of glowing figures linked into a growing network",
   },
   {
     path: "/locations",
@@ -102,8 +102,8 @@ const publicPages: PublicPage[] = [
     title: headings.locations.lead,
     accent: headings.locations.rest,
     summary: "Access to traditional mud storage warehouses across Western Canada, reaching many remote locations.",
-    image: "/images/kemko/locations-western-canada.webp",
-    alt: "Western Canadian prairie and highway network illuminated by connected green location points",
+    image: "/images/kemko/locations-western-canada-v2.webp",
+    alt: "A dark contour map of Western Canada with glowing points joined by route lines",
   },
   {
     path: "/contact-us",
@@ -112,8 +112,8 @@ const publicPages: PublicPage[] = [
     title: headings.contact.lead,
     accent: headings.contact.rest,
     summary: "We want to hear from you. Reach out to our Calgary head office or Grande Prairie blending facility.",
-    image: "/brand/kemko/kemko-og-1200x630.png",
-    alt: "Kemko globe mark",
+    image: "/images/kemko/contact-globe.webp",
+    alt: "Kemko globe mark with a soft green glow",
   },
 ];
 const publicPaths = new Set(publicPages.map((page) => page.path));
@@ -304,7 +304,6 @@ function Header({
 function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="hero-liquid" aria-hidden="true" />
       <div className="hero-well">
         <Suspense fallback={<div className="home-well-scene home-well-fallback" />}><HomeWellScene /></Suspense>
       </div>
@@ -339,7 +338,7 @@ function Hero() {
 
 function Home({ navigate }: { navigate: (path: string) => void }) {
   const [operations, chemicals, ...rest] = publicPages;
-  const cards = rest.map((page) => (page.path === "/contact-us" ? { ...page, image: "/brand/kemko/kemko-globe-512.png", alt: "Kemko globe mark" } : page));
+  const cards = rest.map((page) => (page.path === "/contact-us" ? { ...page, image: "/images/kemko/contact-globe.webp", alt: "Kemko globe mark with a soft green glow" } : page));
   return (
     <main id="main">
       <Hero />
@@ -446,9 +445,9 @@ function PageHeading({ page }: { page: PublicPage }) {
 function OperationsPage({ navigate }: { navigate: (path: string) => void }) {
   const page = pageByPath("/operations");
   const media = [
-    { image: "/images/kemko/systems-3d.png", alt: "Engineered specialty chemistry flowing through a wellbore structure" },
-    { image: "/images/kemko/kemko-liquid.jpg", alt: "Deep emerald-green liquid representing water treatment chemistry" },
-    { image: "/images/kemko/technology-3d.png", alt: "Laboratory vessels analyzing a drilling fluids sample" },
+    { image: "/images/kemko/operations-every-stage.webp", alt: "A thin glowing green wellbore running through layered rock" },
+    { image: "/images/kemko/chemicals-specialty.webp", alt: "Green liquid splash woven with molecular structures representing water treatment chemistry" },
+    { image: "/images/kemko/technology-main.webp", alt: "A glowing laboratory flask with data lines rising into molecules" },
   ];
   return (
     <main id="main" className="standalone-page about-page operations-page">
@@ -602,7 +601,7 @@ function SafetyPage({ navigate }: { navigate: (path: string) => void }) {
 function CareersPage({ navigate }: { navigate: (path: string) => void }) {
   const page = pageByPath("/careers");
   return (
-    <main id="main" className="standalone-page careers-page">
+    <main id="main" className="standalone-page about-page careers-page">
       <Breadcrumbs path="/careers" navigate={navigate} />
       <section className="about-hero careers-hero">
         <div className="about-hero-media">
@@ -742,7 +741,7 @@ function LocationsPage({ navigate }: { navigate: (path: string) => void }) {
     <main id="main" className="standalone-page locations-page">
       <Breadcrumbs path="/locations" navigate={navigate} />
       <section className="locations-hero">
-        <img src="/images/locations-western-canada.webp" alt="" fetchPriority="high" />
+        <img src="/images/kemko/locations-western-canada-v2.webp" alt="" fetchPriority="high" />
         <div className="locations-hero-shade" />
         <motion.div className="locations-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
           <div className="page-label">Locations</div>
