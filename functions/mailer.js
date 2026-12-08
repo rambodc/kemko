@@ -7,7 +7,7 @@ export const EMAIL_TO = "rambodr@uniquem.ca";
 // Replies to invites come to the Kemko inbox; inquiry replies go to the visitor.
 export const EMAIL_REPLY_TO = EMAIL_TO;
 // Public website enquiry notifications only. Invite mail does not use this list.
-export const WEBSITE_INQUIRY_NOTIFY = "rambodr@uniquem.ca";
+export const WEBSITE_INQUIRY_NOTIFY = "rambodr@uniquem.ca,hrad@uniquem.ca";
 const RECIPIENT = /^\S+@\S+\.\S+$/;
 
 /** Splits the public-website enquiry recipient list. Order is kept and duplicates are dropped. */

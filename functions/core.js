@@ -8,7 +8,7 @@ import { hasNames, profileView } from "./profile.js";
 /** Key for the Resend email API (inquiry notifications and user invites). Never logged. */
 export const resendApiKey = defineSecret("RESEND_API_KEY");
 /** Inboxes notified for each new public website enquiry. Comma-separated. Invite mail is separate. */
-export const contactNotifyEmail = defineString("CONTACT_NOTIFY_EMAIL", { default: "rambodr@uniquem.ca" });
+export const contactNotifyEmail = defineString("CONTACT_NOTIFY_EMAIL", { default: "rambodr@uniquem.ca,hrad@uniquem.ca" });
 export const db = getFirestore(getApps().length ? getApps()[0] : initializeApp());
 export const callable = { region: "us-central1", maxInstances: 2, cors: true, invoker: "public", // App Check is not set up for kemko-ca yet. Set ENFORCE_APP_CHECK=true in functions/.env once the site has a reCAPTCHA Enterprise key.
   enforceAppCheck: globalThis.process?.env?.ENFORCE_APP_CHECK === "true" && globalThis.process?.env?.FUNCTIONS_EMULATOR !== "true" };
