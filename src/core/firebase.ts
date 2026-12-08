@@ -1,9 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from "firebase/app-check";
 import { browserLocalPersistence, connectAuthEmulator, getAuth, setPersistence } from "firebase/auth";
-import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions } from "firebase/functions";
-import { connectStorageEmulator, getStorage } from "firebase/storage";
 
 const app = initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAPHZFJpz3BhcDBmUQJPlwiGBm66NG70OM",
@@ -32,10 +30,6 @@ if (appCheckKey && typeof window !== "undefined") {
 }
 
 export const functions = getFunctions(app, "us-central1");
-export const db = getFirestore(app);
-export const storage = getStorage(app);
-if (useEmulators) {
-  connectFunctionsEmulator(functions, "127.0.0.1", 5001);
-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
-  connectStorageEmulator(storage, "127.0.0.1", 9199);
-}
+// The browser only uses Auth and callable Functions (every Firestore/Storage read goes through a callable),
+// so the Firestore and Storage SDKs are not bundled: they added ~300 KB to every public page.
+if (useEmulators) connectFunctionsEmulator(functions, "127.0.0.1", 5001);

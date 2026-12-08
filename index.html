@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +8,27 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/kemko/kemko-globe-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/brand/kemko/kemko-globe-48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/kemko/kemko-globe-180.png" />
-    <title>Advanced Solutions in Specialty Chemicals | Kemko</title>
-    <meta name="description" content="Kemko is a proudly Canadian specialty chemicals company designing, formulating, blending, and producing chemicals for the oil and gas industry." />
-    <link rel="canonical" href="https://kemko-ca.web.app/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Advanced Solutions in Specialty Chemicals | Kemko" />
-    <meta property="og:description" content="Kemko is a proudly Canadian specialty chemicals company designing, formulating, blending, and producing chemicals for the oil and gas industry." />
-    <meta property="og:url" content="https://kemko-ca.web.app/" />
-    <meta property="og:image" content="https://kemko-ca.web.app/brand/kemko/kemko-og-1200x630.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:site_name" content="Kemko" />
-    <meta property="og:locale" content="en_CA" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <!--seo:start-->
+    <title>Kemko | Oilfield Specialty Chemicals for Canada &amp; the US</title>
+    <meta name="description" content="Specialty oilfield chemicals for drilling, completion, stimulation and production, plus Kemko SandWeb sand control, for operators across Canada and the US." />
+    <link rel="canonical" href="https://kemko.ca/" />
+    <!--seo:end-->
+    <!--ga:start-->
+    <!-- Google Analytics 4 (public pages only; the prerender drops this block from the private workspace shell). -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G59N83MNNS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      // Only kemko.ca sends hits (not previews, localhost or kemko-ca.web.app).
+      if (!/^(www\.)?kemko\.ca$/.test(location.hostname)) window["ga-disable-G-G59N83MNNS"] = true;
+      // Privacy-friendly defaults: no advertising storage or ad personalization; analytics is off when the browser sends Global Privacy Control.
+      gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: navigator.globalPrivacyControl ? "denied" : "granted" });
+      gtag("js", new Date());
+      gtag("config", "G-G59N83MNNS");
+    </script>
+    <!--ga:end-->
+    <noscript><style>[style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body><div id="root"><!--app-html--></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

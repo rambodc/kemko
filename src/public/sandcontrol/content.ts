@@ -1,6 +1,6 @@
 // Visible copy for /sand-control, shared with the FAQPage JSON-LD (src/public/seo-routes.json via seo.ts)
 // so the page and the structured data always say the same thing.
-// No statistics, no pricing and no regional claims on this page.
+// No statistics and no pricing on this page. Markets: Canada and the United States; basins are named only as where wells are.
 
 /** Firebase Storage download URLs in Kemko's own bucket (kemko-ca), folder media/sand-control/.
  *  The token makes each object publicly readable without opening storage.rules. */
@@ -62,5 +62,6 @@ export const sandControlFaqs = [
   { question: "How does chemical sand control work?", answer: "A chemical treatment is placed into the near-wellbore formation, where it consolidates loose sand grains while preserving the permeability needed for production." },
   { question: "What equipment is required?", answer: "Kemko treatments are designed to be pumped using standard field equipment — no specialized tools or extended setup required." },
   { question: "How do I know if it's right for my well?", answer: "Our sand control specialists will review your well data, production history, and formation characteristics to recommend the most effective approach." },
-  { question: "Where does Kemko operate?", answer: "Kemko supports operators across multiple regions and can provide technical guidance wherever your assets are located." },
+  { question: "Where does Kemko operate?", answer: "Kemko supports operators across Canada and the United States, from Western Canada's Montney and Duvernay to US basins such as the Permian, Eagle Ford and Bakken, and can provide technical guidance wherever your assets are located." },
+  { question: "What sand control chemical does Kemko offer?", answer: "Kemko SandWeb, a liquid sand consolidation chemical for proppant and sand flowback control in hydraulic fracturing and in stimulation of existing producing wells. It is a cost-effective alternative to resin-coated sand." },
 ] as const;

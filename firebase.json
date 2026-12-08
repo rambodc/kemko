@@ -47,11 +47,61 @@
     ],
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/signin",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/dashboard",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/dashboard/**",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/profile",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/profile/**",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/contact-inbox",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/contact-inbox/**",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/users",
+        "destination": "/spa.html"
+      },
+      {
+        "source": "/users/**",
+        "destination": "/spa.html"
       }
     ],
     "headers": [
+      {
+        "source": "/spa.html",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/@(sitemap.xml|robots.txt)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public,max-age=3600"
+          }
+        ]
+      },
       {
         "source": "/signin",
         "headers": [
@@ -156,6 +206,10 @@
           {
             "key": "Permissions-Policy",
             "value": "camera=(), microphone=(), geolocation=()"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
           }
         ]
       }

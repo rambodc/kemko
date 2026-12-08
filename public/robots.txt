@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /signin
-Disallow: /dashboard
-Disallow: /profile
-
-Sitemap: https://kemko-ca.web.app/sitemap.xml

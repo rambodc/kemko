@@ -3,6 +3,7 @@ import { ArrowRight, Check, Minus, Play, Plus } from "lucide-react";
 import { sandwebProduct } from "../products";
 import { RouteLink, type Navigate } from "../RouteLink";
 import { submitLead } from "../inquiry";
+import { track } from "../analytics";
 import { sandwebBenefits, sandwebComparison, sandwebFaqs, sandwebMedia, sandwebSections, sandwebSteps } from "./content";
 import "./sandweb.css";
 
@@ -17,6 +18,7 @@ function SandWebForm() {
     setBusy(true); setStatus("");
     try {
       await submitLead(form, "SandWeb");
+      track("generate_lead", { form_name: "sandweb", product_name: "SandWeb" });
       setForm(emptyForm);
       setStatus("Thank you. We'll get back to you at the email you provided.");
     } catch {
@@ -44,6 +46,13 @@ function SandWebForm() {
 function Film() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const tracked = useRef(false);
+  function started() {
+    setPlaying(true);
+    if (tracked.current) return;
+    tracked.current = true;
+    track("video_start", { video_title: "See how Kemko SandWeb works", video_provider: "kemko", video_url: sandwebMedia.video, page_path: "/chemicals/sandweb" });
+  }
   function play() {
     const node = video.current;
     if (!node) return;
@@ -53,10 +62,10 @@ function Film() {
   }
   return <div className={`sw-player${playing ? " is-playing" : ""}`}>
     {/* eslint-disable-next-line jsx-a11y/media-has-caption -- no caption track exists for the film yet */}
-    <video ref={video} poster={sandwebMedia.poster} preload="metadata" playsInline onPlay={() => setPlaying(true)}>
+    <video ref={video} poster={sandwebMedia.poster} preload="metadata" playsInline onPlay={started}>
       <source src={sandwebMedia.video} type="video/mp4" />
     </video>
-    {!playing && <button type="button" className="sw-overlay" onClick={play} aria-label="Play video: See how SandWeb works">
+    {!playing && <button type="button" className="sw-overlay" onClick={play} aria-label="Play video: See how Kemko SandWeb works">
       <span className="sw-playbtn" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
     </button>}
   </div>;
@@ -71,7 +80,7 @@ export default function SandWebLanding({ navigate }: { navigate: Navigate }) {
       <div className="sw-wrap sw-hero-grid">
         <div className="sw-hero-copy">
           <nav className="sw-crumbs" aria-label="Breadcrumb"><RouteLink to="/" navigate={navigate}>Home</RouteLink><span>/</span><RouteLink to="/chemicals" navigate={navigate}>Chemicals</RouteLink><span>/</span><span aria-current="page">SandWeb</span></nav>
-          <span className="sw-eyebrow">Sand control chemistry</span>
+          <span className="sw-eyebrow">Kemko sand control chemistry</span>
           <h1>SandWeb</h1>
           <p className="sw-tagline">Sand stays down. Oil flows.</p>
           <p className="sw-lede">{product.description}</p>
@@ -95,7 +104,7 @@ export default function SandWebLanding({ navigate }: { navigate: Navigate }) {
       <div className="sw-wrap">
         <Film />
         <div className="sw-video-meta">
-          <h2 id="sw-video-title">See how SandWeb works</h2>
+          <h2 id="sw-video-title">See how Kemko SandWeb works</h2>
           <p>1:04 · Plays on this page</p>
         </div>
       </div>
@@ -167,7 +176,7 @@ export default function SandWebLanding({ navigate }: { navigate: Navigate }) {
           <div className="sw-contact-side" style={{ backgroundImage: `url("${sandwebMedia.poster}")` }}>
             <span className="sw-eyebrow">Available worldwide</span>
             <h2 id="sw-contact-title">Talk to us about your wells</h2>
-            <p>Kemko supplies SandWeb to operators and service companies around the world. Talk to us about your wells and lab testing on your sand. You can also reach us on the <RouteLink to="/contact-us" navigate={navigate}>contact page</RouteLink>.</p>
+            <p>Kemko supplies SandWeb to operators and service companies around the world, including across Canada and the United States. Talk to us about your wells and lab testing on your sand. You can also reach us on the <RouteLink to="/contact-us" navigate={navigate}>contact page</RouteLink>.</p>
           </div>
           <SandWebForm />
         </div>

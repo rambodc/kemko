@@ -1,6 +1,7 @@
 // Visible copy for /chemicals/sandweb, shared with JSON-LD (src/public/seo.ts).
 // Keep it short and defensible: no invented statistics, customer names,
-// certifications, pricing, or regional claims (no Alberta).
+// certifications or pricing. Markets: Kemko supplies SandWeb across Canada and the
+// United States (and worldwide); basins are named only as where wells are.
 import { sandControlMedia, sandControlPosterSrcSet } from "../sandcontrol/content";
 
 /** The same campaign film as /sand-control, served from Firebase Storage. */
@@ -16,8 +17,8 @@ export const sandwebMedia = {
 export const sandwebPosterSrcSet = sandControlPosterSrcSet;
 
 export const sandwebVideo = {
-  name: "See how SandWeb works",
-  description: "How SandWeb sand consolidation chemistry increases friction between sand grains so sand, proppant and fines stay in place, reducing frac sand flowback and helping oil and gas wells keep producing.",
+  name: "See how Kemko SandWeb works",
+  description: "How Kemko SandWeb sand consolidation chemistry increases friction between sand grains so sand, proppant and fines stay in place, reducing frac sand flowback and helping oil and gas wells keep producing.",
   contentUrl: sandwebMedia.video,
   thumbnailUrl: sandwebMedia.poster,
   uploadDate: "2026-12-08",
@@ -25,7 +26,7 @@ export const sandwebVideo = {
 };
 
 export const sandwebService = {
-  name: "SandWeb sand consolidation chemical",
+  name: "Kemko SandWeb sand consolidation chemical",
   serviceType: "Sand control and sand consolidation",
   description: "A liquid sand consolidation chemical for sand control in existing producing wells and hydraulic fracturing, used to reduce sand and frac sand flowback while preserving reservoir permeability.",
 };
@@ -37,6 +38,7 @@ export const sandwebSections = [
     paragraphs: [
       "As fluid flows to the wellbore, sand and fines disperse in it. They either plug pore throats in the formation or travel to surface, wearing pumps and chokes. SandWeb surrounds each grain to increase the friction between sand particles. Instead of dispersing, the particles consolidate into a web, while the chemical impact on reservoir permeability is kept to a minimum.",
       "SandWeb is used in stimulation treatments of existing producing wells and in hydraulic fracturing for proppant flowback control.",
+      "Kemko SandWeb is supplied to operators and service companies across Canada and the United States, for fractured and existing producing wells in plays such as the Montney and Duvernay in Western Canada, the Permian Basin in Texas and New Mexico, the Eagle Ford and the Bakken in North Dakota.",
     ],
   },
 ] as const;
@@ -64,8 +66,9 @@ export const sandwebComparison = {
 };
 
 export const sandwebFaqs = [
-  { question: "What is SandWeb?", answer: "SandWeb is a liquid sand consolidation chemical from Kemko. It surrounds each sand grain to increase the friction between particles, so instead of dispersing they consolidate into a web, while minimizing the chemical impact on reservoir permeability." },
+  { question: "What is Kemko SandWeb?", answer: "Kemko SandWeb is a liquid sand consolidation chemical made by Kemko. It surrounds each sand grain to increase the friction between particles, so instead of dispersing they consolidate into a web, while minimizing the chemical impact on reservoir permeability." },
   { question: "Where can SandWeb be used?", answer: "In stimulation treatments of existing producing wells and in hydraulic fracturing, with the sand and proppant you already use." },
   { question: "How much can SandWeb reduce sand flowback?", answer: "Operators have seen up to 90% less sand flowback. Results vary by well." },
+  { question: "Does Kemko supply SandWeb in the United States and Canada?", answer: "Yes. Kemko supplies SandWeb to operators and service companies across Canada and the United States, from Western Canada to US basins such as the Permian, Eagle Ford and Bakken." },
   { question: "Is SandWeb available worldwide?", answer: "Yes. Kemko supplies SandWeb worldwide, in 1000 L totes." },
 ] as const;

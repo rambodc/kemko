@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, Check, Minus, Play, Plus, X } from "lucide-react";
 import { RouteLink, type Navigate } from "../RouteLink";
 import { submitLead } from "../inquiry";
+import { track } from "../analytics";
 import { sandControlBenefits, sandControlFaqs, sandControlMedia, sandControlPosterSrcSet, sandControlProblems, sandControlSteps, sandControlStrengths } from "./content";
 import "./sandcontrol.css";
 
@@ -11,7 +12,11 @@ function FilmDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   useEffect(() => {
     const node = dialog.current;
     if (!node) return;
-    if (open && !node.open) { node.showModal(); void video.current?.play().catch(() => undefined); }
+    if (open && !node.open) {
+      node.showModal();
+      void video.current?.play().catch(() => undefined);
+      track("video_start", { video_title: "Kemko sand control: stop sand, keep producing", video_provider: "kemko", video_url: sandControlMedia.video, page_path: "/sand-control" });
+    }
     if (!open && node.open) { video.current?.pause(); node.close(); }
   }, [open]);
   // Clicking the backdrop closes the film; Escape (native <dialog>) and the close button cover the keyboard.
@@ -33,6 +38,7 @@ function SpecialistForm() {
     setBusy(true); setStatus("");
     try {
       await submitLead(form, "Sand Control");
+      track("generate_lead", { form_name: "sand_control", product_name: "Sand Control" });
       setForm(emptyForm);
       setStatus("Thank you. A sand control specialist will be in touch.");
     } catch {
@@ -65,7 +71,7 @@ export default function SandControlPage({ navigate }: { navigate: Navigate }) {
       <div className="sc-wrap">
         <span className="sc-eyebrow">Sand Control Specialists</span>
         <h1>Stop sand.<span>Keep producing.</span></h1>
-        <p className="sc-hero-lede">Kemko specializes in sand control for oil and gas wells. We help operators keep sand out of the wellbore — so pumps last longer, cleanouts drop, and wells keep producing.</p>
+        <p className="sc-hero-lede">Kemko specializes in sand control for oil and gas wells. We help operators across Canada and the United States keep sand out of the wellbore — so pumps last longer, cleanouts drop, and wells keep producing.</p>
         <div className="sc-hero-actions">
           <a className="sc-cta" href="#contact">Talk to a sand control specialist<i><ArrowRight size={17} /></i></a>
           <button type="button" className="sc-play" onClick={() => setFilm(true)}><span><Play size={14} fill="currentColor" /></span>How it works</button>
@@ -116,7 +122,7 @@ export default function SandControlPage({ navigate }: { navigate: Navigate }) {
           <span className="sc-step-node" aria-hidden="true"><span>{number}</span></span>
           <div><span className="sc-step-label">Step {number}</span><h3>{step.title}</h3><p>{step.copy}</p></div>
         </li>; })}</ol>
-        <RouteLink className="sc-sandweb-link" to="/chemicals/sandweb" navigate={navigate}>Explore SandWeb, our sand consolidation chemistry <ArrowUpRight size={16} /></RouteLink>
+        <RouteLink className="sc-sandweb-link" to="/chemicals/sandweb" navigate={navigate}>Explore Kemko SandWeb, our sand consolidation chemical <ArrowUpRight size={16} /></RouteLink>
       </div>
     </section>
 

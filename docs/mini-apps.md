@@ -35,7 +35,7 @@ export const SCREENS = { contact: lazy(() => import("../contact/ContactApp")), â
 2. Create the screen, for example `src/reports/ReportsApp.tsx` with a default export, using `PageShell` from `src/auth/Shell.tsx` (`<PageShell title="Reports" appId="reports" back>`) so it gets the KEMKO bar and Back button.
 3. In `src/auth/miniApps.tsx`, add the screen to `SCREENS` and, if the icon is new, the lucide icon to `ICONS`. TypeScript fails until both exist.
 4. Guard every callable the app uses with `await requireMiniApp(request, "reports")`. If the browser reads Firestore or Storage directly, add a `match` with `allow read: if canOpen("reports");`.
-5. Add noindex headers for `/<route>` and `/<route>/**` in `firebase.json`.
+5. Add noindex headers and a `"destination": "/spa.html"` rewrite for `/<route>` and `/<route>/**` in `firebase.json` (there is no catch-all rewrite: public pages are prerendered files and unknown URLs get a real 404).
 6. Add `docs/mini-apps/<id>.md` and a line in `AGENTS.md`.
 
 A shareable app needs nothing else: super admins can tick it for staff straight away. `npm test` and `cd functions && npm test` fail if a step is missing (registry vs. icons and screens, noindex headers, docs page, guarded callables, rules roles and app ids).

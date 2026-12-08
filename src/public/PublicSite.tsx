@@ -1,7 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  lazy,
-  Suspense,
   useCallback,
   useEffect,
   useRef,
@@ -10,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { httpsCallable } from "firebase/functions";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { functions } from "../core/firebase";
 import {
   aboutCopy,
@@ -20,6 +18,7 @@ import {
   homeEyebrow,
   homeLead,
   locationsIntro,
+  marketsCopy,
   operationsAreas,
   safetyComplianceCopy,
   safetyCopy,
@@ -32,10 +31,12 @@ import SandControlPage from "./sandcontrol/SandControlPage";
 import { sandControlMedia } from "./sandcontrol/content";
 import { sandwebBenefits } from "./sandweb/content";
 import { applySeo, seoByPath } from "./seo";
+import { setAnalyticsEnabled, track } from "./analytics";
 import { mapDirectionsUrl, mapEmbedUrl, servicePoints } from "./servicePoints";
-const TechnologyJourney = lazy(() => import("./scenes/TechnologyJourney"));
-const HomeWellScene = lazy(() => import("./scenes/HomeWellScene"));
-const ContactSignalScene = lazy(() => import("./scenes/ContactSignalScene"));
+// The scenes are plain images and copy now, so they ship with the page (no lazy chunk delaying the hero / LCP image).
+import TechnologyJourney from "./scenes/TechnologyJourney";
+import HomeWellScene from "./scenes/HomeWellScene";
+import ContactSignalScene from "./scenes/ContactSignalScene";
 const PHONE = "tel:+15877742131";
 
 type PublicPage = {
@@ -66,7 +67,7 @@ const publicPages: PublicPage[] = [
     eyebrow: "Chemical portfolio",
     title: headings.chemicals.lead,
     accent: headings.chemicals.rest,
-    summary: "SandWeb sand consolidation, biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers.",
+    summary: "SandWeb sand consolidation, biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers for operators across Canada and the United States.",
     image: "/images/kemko/chemicals-specialty.webp",
     alt: "A green liquid splash woven with molecular structures representing Kemko specialty chemistry",
   },
@@ -96,7 +97,7 @@ const publicPages: PublicPage[] = [
     eyebrow: "Sand Control Specialists",
     title: "Stop sand.",
     accent: "Keep producing.",
-    summary: "Sand control for oil and gas wells: keep sand out of the wellbore so pumps last longer.",
+    summary: "Sand control for oil and gas wells in Canada and the US: keep sand out of the wellbore so pumps last longer.",
     image: sandControlMedia.posterSmall,
     alt: "Perforated sand control liner running through fractured formation rock",
   },
@@ -129,6 +130,8 @@ const validPath = (value: string) => {
   const path = movedPaths[value] ?? value;
   return path === "/" || publicPaths.has(path) ? path : "/";
 };
+/** 960w + 1920w set for the 1920px page images that also appear as cards (public/images/kemko/*-960.webp). */
+const responsiveSrcSet = (image: string) => (/^\/images\/kemko\/[a-z0-9-]+\.webp$/.test(image) ? `${image.replace(/\.webp$/, "-960.webp")} 960w, ${image} 1920w` : undefined);
 const pageByPath = (path: string) => publicPages.find((page) => page.path === path)!;
 
 
@@ -138,6 +141,8 @@ function Logo() {
       <img
         src="/brand/kemko/kemko-logo-header.png"
         alt="Kemko"
+        width={1200}
+        height={370}
       />
     </span>
   );
@@ -227,7 +232,7 @@ function Header({
           );
         })}
       </nav>
-      <button className="header-cta" onClick={onFluidLab}>
+      <button className="header-cta" onClick={onFluidLab} aria-label="Kemko Account">
         <span>Kemko Account</span>
         <b aria-hidden="true">↗</b>
       </button>
@@ -291,14 +296,9 @@ function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-well">
-        <Suspense fallback={<div className="home-well-scene home-well-fallback" />}><HomeWellScene /></Suspense>
+        <HomeWellScene />
       </div>
-      <motion.div
-        className="hero-content"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
+      <div className="hero-content enter-up">
         <span className="eyebrow">{homeEyebrow}</span>
         <h1>
           <em>{headings.home.lead}</em>
@@ -306,7 +306,7 @@ function Hero() {
           {headings.home.rest}
         </h1>
         <p>{homeLead}</p>
-      </motion.div>
+      </div>
       <div className="hero-proof">
         <small>Designing · Formulating · Blending · Producing</small>
         <div>
@@ -334,15 +334,15 @@ function SandWebFeature({ navigate }: { navigate: (path: string) => void }) {
           <span className="sandweb-feature-badge">{sandwebProduct.packaging}</span>
         </Reveal>
         <Reveal className="sandweb-feature-copy">
-          <span className="eyebrow">Featured product · Sand control</span>
+          <span className="eyebrow">Featured product · Kemko SandWeb</span>
           <h2 id="sandweb-feature-title">SandWeb.<br /><em>Sand stays down. Oil flows.</em></h2>
-          <p>{sandwebProduct.teaser} A cost-effective alternative to resin-coated sand, for stimulation of existing producing wells and for hydraulic fracturing.</p>
+          <p>{sandwebProduct.teaser} A cost-effective alternative to resin-coated sand, for stimulation of existing producing wells and for hydraulic fracturing. Kemko SandWeb is supplied to operators and service companies across Canada and the United States.</p>
           <ul className="sandweb-feature-benefits">
             {sandwebBenefits.map((benefit) => <li key={benefit.title}><strong>{benefit.title}</strong><span>{benefit.copy}</span></li>)}
           </ul>
           <div className="sandweb-feature-actions">
-            <RouteButton to={SANDWEB_PATH} navigate={navigate}>Explore SandWeb</RouteButton>
-            <RouteLink to="/sand-control" navigate={navigate} className="sandweb-feature-link">Sand control <b aria-hidden="true">↗</b></RouteLink>
+            <RouteButton to={SANDWEB_PATH} navigate={navigate}>Explore Kemko SandWeb</RouteButton>
+            <RouteLink to="/sand-control" navigate={navigate} className="sandweb-feature-link">Sand control chemicals <b aria-hidden="true">↗</b></RouteLink>
             <RouteLink to="/contact-us" navigate={navigate} className="sandweb-feature-link">Talk to our team <b aria-hidden="true">↗</b></RouteLink>
           </div>
         </Reveal>
@@ -374,7 +374,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
               navigate={navigate}
               className="feature-visual"
             >
-              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+              <img src={item.image} srcSet={responsiveSrcSet(item.image)} sizes="(max-width: 800px) 100vw, 50vw" alt={item.alt} loading="lazy" decoding="async" />
               <span>0{index + 1}</span>
             </RouteLink>
             <div>
@@ -398,6 +398,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <Reveal className="overview-heading">
           <span className="eyebrow">Chemical categories</span>
           <h2 id="home-chemicals-title">{categoryCountWord} categories.<br /><em>One specialty chemistry partner.</em></h2>
+          <p className="overview-heading-copy">{marketsCopy}</p>
         </Reveal>
         <div className="chemical-category-grid">
           {kemkoCategories.map((category, index) => (
@@ -427,7 +428,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
             >
               <RouteLink to={item.path} navigate={navigate}>
                 <div className="overview-image">
-                  <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                  <img src={item.image} srcSet={responsiveSrcSet(item.image)} sizes="(max-width: 800px) 100vw, 50vw" alt={item.alt} loading="lazy" decoding="async" />
                   <span>0{index + 3}</span>
                 </div>
                 <div className="overview-copy">
@@ -472,17 +473,17 @@ function OperationsPage({ navigate }: { navigate: (path: string) => void }) {
       <Breadcrumbs path="/operations" navigate={navigate} />
       <section className="about-hero">
         <div className="about-hero-media">
-          <motion.img initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} src={page.image} alt={page.alt} />
+          <img className="enter-zoom" src={page.image} alt={page.alt} fetchPriority="high" />
           <div className="about-five-card" aria-label="Three operating areas">
             <span>Three operating areas</span>
             <div>{operationsAreas.map((area) => <i key={area.number}>{area.number}</i>)}</div>
             <strong>One local specialty chemistry partner</strong>
           </div>
         </div>
-        <motion.div className="standalone-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="standalone-copy enter-up">
           <span className="page-label">Operations</span>
           <PageHeading page={page} />
-        </motion.div>
+        </div>
       </section>
       <section className="about-five-intro section-wide">
         <Reveal><span className="eyebrow">Where we work</span><h2>Completion. Production.<br /><em>Stimulation and beyond.</em></h2></Reveal>
@@ -499,7 +500,7 @@ function OperationsPage({ navigate }: { navigate: (path: string) => void }) {
           </section>
         ))}
       </div>
-      <section className="about-promise"><div className="about-promise-grid" aria-hidden="true" /><Reveal><span className="eyebrow">Responsive and local</span><h2>Cost-effective, customizable,<br /><em>environmentally friendly chemistry.</em></h2><p>We leverage strategic manufacturing partnerships to offer tailored chemical solutions from around the globe.</p></Reveal></section>
+      <section className="about-promise"><div className="about-promise-grid" aria-hidden="true" /><Reveal><span className="eyebrow">Responsive and local</span><h2>Cost-effective, customizable,<br /><em>environmentally friendly chemistry.</em></h2><p>We leverage strategic manufacturing partnerships to offer tailored chemical solutions from around the globe to oil and gas operators across Canada and the United States.</p></Reveal></section>
     </main>
   );
 }
@@ -513,9 +514,9 @@ function ChemicalsPage({ navigate }: { navigate: (path: string) => void }) {
         <div className="systems-backdrop">
           <img src={page.image} alt={page.alt} fetchPriority="high" decoding="async" />
         </div>
-        <motion.div className="standalone-copy" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }}>
+        <div className="standalone-copy enter-left">
           <PageHeading page={page} />
-        </motion.div>
+        </div>
       </section>
       <nav className="chemical-category-nav section-wide" aria-label="Chemical categories">
         {kemkoCategories.map((category, index) => (
@@ -542,7 +543,7 @@ function ChemicalsPage({ navigate }: { navigate: (path: string) => void }) {
                 <div className="chemical-product-body">
                   {product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {product.points && <ul className="chemical-product-points">{product.points.map((point) => <li key={point}>{point}</li>)}</ul>}
-                  {product.link ? <RouteLink to={product.link} navigate={navigate} className="text-link">Explore {product.name} <b>↗</b></RouteLink> : <RouteLink to="/contact-us" navigate={navigate} className="text-link">For more information please contact a member of our sales team <b>↗</b></RouteLink>}
+                  {product.link ? <RouteLink to={product.link} navigate={navigate} className="text-link">Explore Kemko {product.name} sand consolidation <b>↗</b></RouteLink> : <RouteLink to="/contact-us" navigate={navigate} className="text-link">For more information please contact a member of our sales team <b>↗</b></RouteLink>}
                 </div>
               </Reveal>
             ))}
@@ -567,12 +568,12 @@ function SafetyPage({ navigate }: { navigate: (path: string) => void }) {
       <section className="safety-hero-new">
         <img className="safety-hero-image" src={page.image} alt={page.alt} />
         <div className="safety-hero-grid" aria-hidden="true" />
-        <motion.div className="safety-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="safety-hero-copy enter-up">
           <div className="page-label">Health &amp; Safety</div>
           <span className="eyebrow">{page.eyebrow}</span>
           <h1>{page.title}<br /><em>{page.accent}</em></h1>
           <p>{page.summary}</p>
-        </motion.div>
+        </div>
       </section>
 
       <section className="safety-commitment section-wide">
@@ -621,9 +622,7 @@ function TechnologyPage({ navigate }: { navigate: (path: string) => void }) {
   return (
     <main id="main" className="standalone-page technology-page">
       <Breadcrumbs path="/technology" navigate={navigate} />
-      <Suspense fallback={<div className="technology-hero-new" />}>
-        <TechnologyJourney />
-      </Suspense>
+      <TechnologyJourney />
     </main>
   );
 }
@@ -672,6 +671,7 @@ function ContactPage({ navigate }: { navigate: (path: string) => void }) {
     try {
       const send = httpsCallable(functions, "submitContactInquiry");
       await send(form);
+      track("generate_lead", { form_name: "contact", inquiry_type: form.inquiryType });
       setForm({ inquiryType: form.inquiryType, name: "", email: "", phone: "", company: "", productName: "", message: "", website: "" });
       setSubmitState("success");
     } catch {
@@ -683,15 +683,15 @@ function ContactPage({ navigate }: { navigate: (path: string) => void }) {
       <Breadcrumbs path="/contact-us" navigate={navigate} />
       <section className="contact-hero-new">
         <div className="contact-signal-scene">
-          <Suspense fallback={<div className="contact-scene-fallback" />}><ContactSignalScene /></Suspense>
+          <ContactSignalScene />
         </div>
-        <motion.div className="contact-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="contact-hero-copy enter-up">
           <div className="page-label">Contact Us</div>
           <span className="eyebrow">Start a conversation</span>
           <h1>{headings.contact.lead}<br /><em>{headings.contact.rest}</em></h1>
           <p>{contactLead}</p>
           <button className="button-primary" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth" })}>Start an inquiry <b aria-hidden="true">↘</b></button>
-        </motion.div>
+        </div>
       </section>
 
       <section className="contact-direct section-wide">
@@ -736,13 +736,13 @@ function LocationsPage({ navigate }: { navigate: (path: string) => void }) {
       <section className="locations-hero">
         <img src="/images/kemko/locations-western-canada-v2.webp" alt="" fetchPriority="high" />
         <div className="locations-hero-shade" />
-        <motion.div className="locations-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="locations-hero-copy enter-up">
           <div className="page-label">Locations</div>
           <span className="eyebrow">Western Canadian reach</span>
           <h1>{headings.locations.lead}<br /><em>{headings.locations.rest}</em></h1>
           <p>Choose a location to view it on the map, connect by phone, or open directions in Google Maps.</p>
           <button className="button-primary" onClick={() => document.getElementById("location-directory")?.scrollIntoView({ behavior: "smooth" })}>Find a location <b aria-hidden="true">↘</b></button>
-        </motion.div>
+        </div>
         <div className="locations-hero-proof" aria-hidden="true"><span>11 service points</span><i /><span>3 provinces</span><i /><span>One connected network</span></div>
       </section>
 
@@ -800,9 +800,19 @@ function Footer({
         <div className="footer-brand">
           <Logo />
           <p>
-            Advanced solutions in specialty chemicals for the oil and gas
-            industry. Proudly Canadian.
+            Advanced solutions in specialty chemicals for oil and gas
+            operators across Canada and the United States. Proudly Canadian.
           </p>
+        </div>
+        <div>
+          <small>Products</small>
+          <RouteLink to={SANDWEB_PATH} navigate={navigate}>Kemko SandWeb</RouteLink>
+          <RouteLink to="/sand-control" navigate={navigate}>Sand control chemicals</RouteLink>
+          {kemkoCategories.filter((category) => category.slug !== "sand-control").map((category) => (
+            <RouteLink key={category.slug} to={`/chemicals#${category.slug}`} navigate={navigate}>
+              {category.name}
+            </RouteLink>
+          ))}
         </div>
         <div>
           <small>Explore</small>
@@ -844,9 +854,10 @@ function Footer({
 
 export default function App() {
   const portalNavigate = useNavigate();
+  const routerLocation = useLocation();
   const [path, setPath] = useState(() => {
-    const normalized = validPath(location.pathname);
-    if (normalized !== location.pathname)
+    const normalized = validPath(routerLocation.pathname);
+    if (typeof window !== "undefined" && normalized !== window.location.pathname)
       history.replaceState({}, "", normalized);
     return normalized;
   });
@@ -885,8 +896,9 @@ export default function App() {
     setPath(normalized);
     if (same && url.hash) requestAnimationFrame(() => document.getElementById(url.hash.slice(1))?.scrollIntoView());
   }, []);
-  const lab = useCallback(() => portalNavigate("/signin"), [portalNavigate]);
+  const lab = useCallback(() => { setAnalyticsEnabled(false); portalNavigate("/signin"); }, [portalNavigate]);
   useEffect(() => {
+    setAnalyticsEnabled(true);
     const route = seoByPath.get(path);
     if (route) applySeo(route);
   }, [path]);

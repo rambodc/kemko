@@ -27,6 +27,12 @@ describe("mini-app registry", () => {
     const hosting = JSON.parse(read("firebase.json")).hosting.headers as { source: string; headers: { key: string; value: string }[] }[];
     const noindex = (source: string) => hosting.some((entry) => entry.source === source && entry.headers.some((header) => header.key === "X-Robots-Tag" && header.value.includes("noindex")));
     for (const { route } of MINI_APPS) { expect(noindex(route), route).toBe(true); expect(noindex(`${route}/**`), `${route}/**`).toBe(true); }
+    // Public pages are prerendered files; private pages need a rewrite to the workspace shell (no catch-all, so unknown URLs get a real 404).
+    const rewrites = JSON.parse(read("firebase.json")).hosting.rewrites as { source: string; destination: string }[];
+    const shell = (source: string) => rewrites.some((entry) => entry.source === source && entry.destination === "/spa.html");
+    for (const root of PRIVATE_ROOTS) expect(shell(`/${root}`), `/${root}`).toBe(true);
+    for (const { route } of MINI_APPS) expect(shell(`${route}/**`), `${route}/**`).toBe(true);
+    expect(rewrites.some((entry) => entry.source === "**")).toBe(false);
     expect(PRIVATE_ROOTS).toEqual(["signin", "dashboard", "profile", "contact-inbox", "users"]);
     expect(isPrivatePage("/users/new")).toBe(true);
     expect(isPrivatePage("/contact-us")).toBe(false);

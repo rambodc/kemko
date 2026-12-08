@@ -7,7 +7,7 @@
 //   2) add its lazy-loaded screen (and icon, if new) in src/auth/miniApps.tsx; the compiler fails until you do
 //   3) guard its callables with requireMiniApp(request, "<id>") (functions/core.js); if the browser reads Firestore
 //      directly, use canOpen("<id>") in firestore.rules
-//   4) add noindex headers for its route in firebase.json, and docs/mini-apps/<id>.md plus a line in AGENTS.md
+//   4) add noindex headers and a "/spa.html" rewrite (route and route/**) for it in firebase.json, and docs/mini-apps/<id>.md plus a line in AGENTS.md
 // Tests fail if any of these is forgotten. A new shareable app shows up automatically as a tick box in the Users app.
 //
 // Roles (users/{uid}.type). New accounts are staff unless the super admin picks super admin.

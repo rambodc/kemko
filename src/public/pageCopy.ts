@@ -19,6 +19,9 @@ export const homeEyebrow = "Specialty chemicals for oil and gas";
 
 export const homeLead = "Kemko, a proudly Canadian company, offers a comprehensive line of chemical products and solutions specifically engineered for various segments of the oil and gas industry.";
 
+/** Where Kemko sells: Canada and the United States. Basins are named as where the wells are, not as Kemko offices. */
+export const marketsCopy = "Kemko serves oil and gas operators and service companies across Canada and the United States, with chemistry for wells in Western Canada's Montney and Duvernay plays and in US basins such as the Permian, Eagle Ford and Bakken.";
+
 export const aboutCopy = "Kemko, a proudly Canadian company, offers a comprehensive line of chemical products and solutions specifically engineered for various segments of the oil and gas industry. We specialize in designing, formulating, blending, and producing specialty chemicals tailored to the unique and diverse operations of our customers. Our application experts conduct thorough evaluations to develop custom-formulated chemical solutions. By collaborating with an extensive network of technology partners, chemical engineers, and chemists, we provide our customers with the most technologically advanced solutions. We are dedicated to delivering high-quality, cost-effective, innovative, and engineered solutions in a timely, safe, and environmentally responsible manner.";
 
 export const capabilityFacts = [
@@ -74,8 +77,8 @@ export const safetyCopy = [
 ] as const;
 export const safetyComplianceCopy = "Our clients can confidently evaluate our safety, insurance, quality, and regulatory performance, as we maintain up-to-date compliance data through a variety of safety management systems, including Energy Safety Canada, ComplyWorks, ISNetworld and COR.";
 
-// Same warehouse network and wording as UniqEnergy's locations page (Kemko uses the same warehouses).
-export const locationsIntro = `These published service points support Alberta drilling fluids programs, with further points in British Columbia and Saskatchewan. ${coverageSentences().join(" ")} Select any address for the map, then call or open directions. The downtown Calgary office is listed on the contact page. The Calgary card on this page is the southeast service point at ${calgaryServicePoint?.address[0] ?? ""}.`;
+// Same warehouse network as the group's drilling fluids business (Kemko uses the same warehouses).
+export const locationsIntro = `These published service points support Alberta drilling fluids programs, with further points in British Columbia and Saskatchewan. ${coverageSentences().join(" ")} Beyond these Western Canadian service points, Kemko supplies products such as Kemko SandWeb to operators and service companies across Canada and the United States. Select any address for the map, then call or open directions. The downtown Calgary office is listed on the contact page. The Calgary card on this page is the southeast service point at ${calgaryServicePoint?.address[0] ?? ""}.`;
 
 export const contactLead = "We want to hear from you! Whether you're interested in our services or simply curious about how we operate, feel free to reach out. We enjoy new challenges!";
 

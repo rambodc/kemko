@@ -11,7 +11,7 @@ When a pull request changes a mini app, update `docs/mini-apps/<id>.md` in that 
 - Firestore collections: `users` (Users, Profile) and `contactInquiries` (Contact Inbox). Only Cloud Functions write them. The app reads through callables; `firestore.rules` also allow access-checked reads (own `users` record; all records and `contactInquiries` only for accounts that can open Users / Contact Inbox). The browser does not use Storage.
 - Roles are `super_admin` (everything) and `staff` (default: Profile plus the mini apps shared in `users/{uid}.miniApps`). Only super admins create users, change roles or share apps.
 - No legacy code. When you replace something, delete the old code in the same change.
-- `functions/miniApps.js` is the only mini-app registry (id, name, route, icon, accent, everyone / superAdminOnly / shareable). To add a mini app follow [docs/mini-apps.md](docs/mini-apps.md): add the entry, add its lazy screen and icon in `src/auth/miniApps.tsx` (routes are built from the registry), guard its callables with `requireMiniApp`, add noindex headers in `firebase.json`, and add `docs/mini-apps/<id>.md` plus a line below.
+- `functions/miniApps.js` is the only mini-app registry (id, name, route, icon, accent, everyone / superAdminOnly / shareable). To add a mini app follow [docs/mini-apps.md](docs/mini-apps.md): add the entry, add its lazy screen and icon in `src/auth/miniApps.tsx` (routes are built from the registry), guard its callables with `requireMiniApp`, add noindex headers and `/spa.html` rewrites in `firebase.json`, and add `docs/mini-apps/<id>.md` plus a line below.
 - Test locally with the emulators only (`--project demo-kemko`, see docs/mini-apps.md). They never send email.
 
 ## Deployment

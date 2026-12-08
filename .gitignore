@@ -53,3 +53,4 @@ uniqenergy-firestore-export-*.json.tmp
 
 # Local emulator secrets (never committed)
 functions/.secret.local
+/dist-ssr/

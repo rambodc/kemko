@@ -308,3 +308,14 @@ footer{width:min(var(--max),calc(100% - 48px));margin:auto}.footer-main{display:
 .status{grid-column:1/-1;margin-top:16px;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.4}
 .status.error{color:#ffb0aa;background:rgba(190,65,63,.15)}
 .status.success{color:#8be79a;background:rgba(66,193,89,.12)}
+/* SEO pass: markets line under the home chemical categories heading, and the footer products column. */
+.overview-heading .overview-heading-copy{margin:20px 0 0;max-width:640px;color:#9aab97;font-size:15px;line-height:1.65}
+@media(min-width:1051px){.footer-main{grid-template-columns:1.5fr .8fr .7fr .7fr 1fr;gap:40px}}
+/* Above-the-fold entrances run in CSS so the prerendered hero paints before JavaScript loads (same look as the former motion fades). */
+@keyframes kemko-enter-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes kemko-enter-left{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes kemko-enter-zoom{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.enter-up{animation:kemko-enter-up .8s cubic-bezier(.22,1,.36,1) both}
+.enter-left{animation:kemko-enter-left .7s cubic-bezier(.22,1,.36,1) both}
+.enter-zoom{animation:kemko-enter-zoom .9s ease-out both}
+@media(prefers-reduced-motion:reduce){.enter-up,.enter-left,.enter-zoom{animation:none}}

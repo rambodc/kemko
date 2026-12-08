@@ -1,8 +1,8 @@
 [
   {
     "path": "/",
-    "title": "Advanced Solutions in Specialty Chemicals | Kemko",
-    "description": "Kemko is a proudly Canadian specialty chemicals company designing, formulating, blending, and producing chemicals for the oil and gas industry.",
+    "title": "Kemko | Oilfield Specialty Chemicals for Canada & the US",
+    "description": "Specialty oilfield chemicals for drilling, completion, stimulation and production, plus Kemko SandWeb sand control, for operators across Canada and the US.",
     "h1": "Advanced solutions in specialty chemicals.",
     "pageType": "WebPage",
     "image": "/brand/kemko/kemko-og-1200x630.png",
@@ -11,8 +11,8 @@
   {
     "path": "/operations",
     "nav": "Operations",
-    "title": "Operations | Kemko",
-    "description": "Completion, production and stimulation chemistries, water treatment, and drilling fluids, with a collaborative, on-site approach.",
+    "title": "Completion, Stimulation & Production Chemicals | Kemko",
+    "description": "Completion, stimulation and production chemistries, water treatment and drilling fluids, with on-site support for operators in Canada and the US.",
     "h1": "Chemistries for every stage of the well.",
     "pageType": "WebPage",
     "image": "/images/kemko/operations-every-stage.webp",
@@ -30,9 +30,9 @@
   {
     "path": "/chemicals",
     "nav": "Chemicals",
-    "title": "Chemicals | Kemko",
-    "description": "SandWeb sand consolidation, biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers from Kemko.",
-    "h1": "Chemical portfolio.",
+    "title": "Oilfield Chemicals: Frac, Completion & Production | Kemko",
+    "description": "Kemko oilfield chemicals: SandWeb sand consolidation, biocides, cleaners, completion and stimulation acids, inhibitors, friction reducers, H2S scavengers.",
+    "h1": "Specialty chemistry, formulated for the field.",
     "pageType": "CollectionPage",
     "image": "/images/kemko/chemicals-specialty.webp",
     "breadcrumbs": [
@@ -48,8 +48,8 @@
   },
   {
     "path": "/chemicals/sandweb",
-    "title": "SandWeb Sand Consolidation Chemical & Sand Control | Kemko",
-    "description": "SandWeb is Kemko's sand consolidation chemical for sand control and frac sand flowback. It holds proppant and fines in place in existing wells and fracs.",
+    "title": "Kemko SandWeb | Sand Consolidation & Flowback Control",
+    "description": "Kemko SandWeb is a liquid sand consolidation chemical for proppant and sand flowback control in fracs and producing wells. Alternative to resin-coated sand.",
     "h1": "SandWeb",
     "pageType": "Product",
     "image": "/images/products/sandweb-tote.webp",
@@ -71,9 +71,9 @@
   {
     "path": "/technology",
     "nav": "Technology",
-    "title": "Technology | Kemko",
-    "description": "Your local source for custom chemical solutions, with multiple laboratories and scientists, engineers, and field technicians.",
-    "h1": "Custom solutions and technical expertise.",
+    "title": "Custom Oilfield Chemical Solutions & Lab Testing | Kemko",
+    "description": "Custom-formulated oilfield chemistry backed by Kemko laboratories, scientists, engineers and field technicians who test and design well servicing fluids.",
+    "h1": "Custom solutions, built around your operation.",
     "pageType": "WebPage",
     "image": "/images/kemko/technology-main.webp",
     "breadcrumbs": [
@@ -90,9 +90,9 @@
   {
     "path": "/health-safety",
     "nav": "Health & Safety",
-    "title": "Health & Safety | Kemko",
-    "description": "The health and safety of our employees and clients is our top priority, supported by a valid COR certification.",
-    "h1": "Health & Safety.",
+    "title": "Health & Safety | COR-Certified Chemical Supplier | Kemko",
+    "description": "Health and safety come first at Kemko, backed by a valid COR and compliance data in Energy Safety Canada, ComplyWorks and ISNetworld.",
+    "h1": "Committed to excellence in safety.",
     "pageType": "WebPage",
     "image": "/images/kemko/health-safety.webp",
     "breadcrumbs": [
@@ -109,8 +109,8 @@
   {
     "path": "/sand-control",
     "nav": "Sand Control",
-    "title": "Sand Control Chemicals for Oil and Gas Wells | Kemko",
-    "description": "Sand control chemicals and sand consolidation for oil and gas wells. Kemko specialists stop sand production so pumps last longer and wells keep producing.",
+    "title": "Sand Control Chemicals for Oil & Gas Wells | Kemko",
+    "description": "Chemical sand control and sand consolidation for oil and gas wells in Canada and the US. Kemko specialists stop sand production so wells keep producing.",
     "h1": "Stop sand. Keep producing.",
     "pageType": "WebPage",
     "image": "/images/sandweb/step-well.webp",
@@ -128,9 +128,9 @@
   {
     "path": "/locations",
     "nav": "Locations",
-    "title": "Locations | Kemko",
-    "description": "Kemko service points across Alberta, British Columbia, and Saskatchewan, with published addresses and phone numbers.",
-    "h1": "Locations.",
+    "title": "Kemko Locations | Calgary & Western Canada Service Points",
+    "description": "Kemko's Calgary head office and service points across Alberta, British Columbia and Saskatchewan, supporting oil and gas operators in Canada and the US.",
+    "h1": "Closer to the field. Ready for what's next.",
     "pageType": "WebPage",
     "image": "/images/kemko/locations-western-canada-v2.webp",
     "breadcrumbs": [
@@ -147,9 +147,9 @@
   {
     "path": "/contact-us",
     "nav": "Contact Us",
-    "title": "Contact Us | Kemko",
-    "description": "Contact Kemko at (587) 774-2131. Head office: Suite 1900, 635 - 8th Avenue SW, Calgary, AB T2P 3M3.",
-    "h1": "Contact Us.",
+    "title": "Contact Kemko | Oilfield Chemicals & SandWeb Inquiries",
+    "description": "Contact Kemko about oilfield chemicals or Kemko SandWeb sand control. Call (587) 774-2131. Head office: Suite 1900, 635 8th Avenue SW, Calgary, AB.",
+    "h1": "Bring us the challenge. We enjoy new challenges.",
     "pageType": "ContactPage",
     "image": "/images/kemko/contact-globe.webp",
     "breadcrumbs": [
