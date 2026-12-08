@@ -32,7 +32,7 @@ export function email(value) {
 // Access for the private workspace. There is no hardcoded owner: every account needs a verified email and an active
 // record at users/{Firebase Auth uid} = { email, firstName, lastName, type: "super_admin" | "staff", miniApps: string[],
 // photo: null | { path, thumb }, invite (see invite.js), disabled, createdAt, createdBy, updatedAt, updatedBy }.
-// A super admin can open every mini app in miniApps.js; staff can open the mini apps everyone has (Profile) plus the ones listed on their record.
+// A super admin can open every mini app in miniApps.js; staff open Profile plus the mini apps shared with them in `miniApps`.
 // A record that is missing, for another email, without both names, disabled, or with an unknown type means no access: nothing is guessed or defaulted.
 export async function resolveAccess(request, database = db) {
   const token = request.auth?.token;
@@ -57,7 +57,7 @@ export async function requireSuperAdmin(request, database = db) {
   if (!access || access.type !== SUPER_ADMIN) throw new HttpsError("permission-denied", "This account is not authorized.");
   return access;
 }
-/** Throws "not authorized" unless the account is an active signed-in staff member or super admin. */
+/** Throws "not authorized" unless the account is an active signed-in user of any role. */
 export async function requireSignedIn(request, database = db) {
   const access = await resolveAccess(request, database);
   if (!access) throw new HttpsError("permission-denied", "This account is not authorized.");

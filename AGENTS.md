@@ -8,9 +8,11 @@ When a pull request changes a mini app, update `docs/mini-apps/<id>.md` in that 
 
 - This is the Kemko site and portal (Firebase project `kemko-ca`, https://kemko-ca.web.app). Keep the emerald theme and KEMKO branding: tokens in `src/auth/portal.css` and `src/styles.css`, chrome in `src/auth/Shell.tsx`, light/dark switch in `src/auth/Theme.tsx` (localStorage key `kemko-portal-theme`). Logos live under `public/brand/kemko/`.
 - On viewports up to 800px, inputs, textareas, and selects are 16px (`src/styles.css`) so phones do not zoom.
-- Firestore collections: `users` (Profile) and `contactInquiries`. The browser does not read or write Firestore or Storage.
+- Firestore collections: `users` (Users, Profile) and `contactInquiries` (Contact Inbox). Only Cloud Functions write them. The app reads through callables; `firestore.rules` also allow access-checked reads (own `users` record; all records and `contactInquiries` only for accounts that can open Users / Contact Inbox). The browser does not use Storage.
+- Roles are `super_admin` (everything) and `staff` (default: Profile plus the mini apps shared in `users/{uid}.miniApps`). Only super admins create users, change roles or share apps.
 - No legacy code. When you replace something, delete the old code in the same change.
-- `functions/miniApps.js` is the only mini-app registry. To add a mini app: add the entry, guard its callables with `requireMiniApp`, add its routes in `src/App.tsx`, add a noindex header in `firebase.json`, add an icon in `src/auth/miniApps.ts`, and add `docs/mini-apps/<id>.md` plus a line below.
+- `functions/miniApps.js` is the only mini-app registry (id, name, route, icon, accent, everyone / superAdminOnly / shareable). To add a mini app follow [docs/mini-apps.md](docs/mini-apps.md): add the entry, add its lazy screen and icon in `src/auth/miniApps.tsx` (routes are built from the registry), guard its callables with `requireMiniApp`, add noindex headers in `firebase.json`, and add `docs/mini-apps/<id>.md` plus a line below.
+- Test locally with the emulators only (`--project demo-kemko`, see docs/mini-apps.md). They never send email.
 
 ## Deployment
 
@@ -27,4 +29,6 @@ Pull requests run `.github/workflows/firebase-hosting-pull-request.yml` (PR: Fir
 
 ## Mini apps
 
-- **Profile** (`profile`, everyone, `/profile`) — name, email, photo, and password. [docs/mini-apps/profile.md](docs/mini-apps/profile.md)
+- **Profile** (`profile`, everyone, `/profile`) — name, email, role, photo, password, and log out. [docs/mini-apps/profile.md](docs/mini-apps/profile.md)
+- **Contact Inbox** (`contact`, shareable, `/contact-inbox`) — website contact-form submissions. [docs/mini-apps/contact.md](docs/mini-apps/contact.md)
+- **Users** (`users`, shareable; staff view only, `/users`) — invite users, set roles and shared apps, disable. [docs/mini-apps/users.md](docs/mini-apps/users.md)

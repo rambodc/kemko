@@ -6,7 +6,7 @@ import { AppIcon } from "./AppIcon";
 import { ICONS, miniAppById, type MiniAppId } from "./miniApps";
 import { ThemeToggle } from "./Theme";
 
-/** Shared chrome for every mini app: the same top bar, logo, and Back button as Profile. */
+/** Shared chrome for the dashboard and every mini app: the top bar, the KEMKO logo (it goes to the public home page) and the Back button. */
 export function PageShell({ title, eyebrow, appId, back, backTo = "/dashboard", watermark, children }: {
   title: string;
   eyebrow?: string;
@@ -22,7 +22,7 @@ export function PageShell({ title, eyebrow, appId, back, backTo = "/dashboard", 
   return <div className={watermark ? "portal-shell portal-shell-mark" : "portal-shell"} style={app ? { "--accent": app.accent } as CSSProperties : undefined}>
     {watermark && <div className="portal-watermark" aria-hidden="true" />}
     <header className="portal-bar">
-      <Link to="/dashboard" className="portal-brand">
+      <Link to="/" className="portal-brand" aria-label="Kemko home page">
         <img className="portal-logo-dark-bg" src="/brand/kemko/kemko-logo-white.svg" alt="Kemko" />
         <img className="portal-logo-light-bg" src="/brand/kemko/kemko-logo-black.svg" alt="Kemko" />
       </Link>

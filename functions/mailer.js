@@ -77,6 +77,10 @@ export function retryDelay(attempt, retryAfter) {
   return Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds * 1000, 5000) : attempt === 1 ? 500 : 1500;
 }
 
+/** In the Firebase emulator nothing is ever sent to Resend: the email is logged and a fake id is returned. */
+const EMULATOR_EMAIL_ID = "emulator-dry-run-";
+const emulatorDryRun = () => globalThis.process?.env?.FUNCTIONS_EMULATOR === "true";
+
 async function postOnce(message, headers, fetchImpl) {
   let response;
   try {
@@ -102,6 +106,10 @@ async function postOnce(message, headers, fetchImpl) {
  * Throws a ResendError when it still fails; the key and message are never logged.
  */
 async function sendEmail(message, apiKey, { idempotencyKey, retries = 0, fetchImpl = globalThis.fetch, wait = pause } = {}) {
+  if (emulatorDryRun()) {
+    globalThis.console.log(`[emulator] email not sent: "${message.subject}"`);
+    return { id: `${EMULATOR_EMAIL_ID}${Date.now()}` };
+  }
   if (!apiKey) throw new ResendError("RESEND_API_KEY is not configured", { transient: false });
   if (retries > 0 && !idempotencyKey) throw new Error("Retrying a send needs an idempotency key");
   const headers = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
@@ -155,8 +163,9 @@ export function deliveryStatus(lastEvent) {
   if (["failed", "suppressed", "canceled"].includes(lastEvent)) return "failed";
   return "sent";
 }
-/** Reads where Resend got with one email (its last event), for the invite status on the User Access screen. Throws on any failure. */
+/** Reads where Resend got with one email (its last event), for the invite status on the Users screen. Throws on any failure. */
 export async function fetchDeliveryStatus(id, apiKey, { fetchImpl = globalThis.fetch } = {}) {
+  if (String(id).startsWith(EMULATOR_EMAIL_ID)) return "delivered";
   if (!apiKey) throw new ResendError("RESEND_API_KEY is not configured", { transient: false });
   const response = await fetchImpl(`${RESEND_ENDPOINT}/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${apiKey}` }, signal: globalThis.AbortSignal.timeout(5_000) });
   if (!response.ok) throw new ResendError(`Resend responded ${response.status}`, { status: response.status, transient: isTransientStatus(response.status) });

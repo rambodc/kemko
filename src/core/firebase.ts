@@ -1,9 +1,9 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from "firebase/app-check";
-import { browserLocalPersistence, getAuth, setPersistence } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-import { getFunctions } from "firebase/functions";
-import { getStorage } from "firebase/storage";
+import { browserLocalPersistence, connectAuthEmulator, getAuth, setPersistence } from "firebase/auth";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
+import { connectFunctionsEmulator, getFunctions } from "firebase/functions";
+import { connectStorageEmulator, getStorage } from "firebase/storage";
 
 const app = initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAPHZFJpz3BhcDBmUQJPlwiGBm66NG70OM",
@@ -15,6 +15,9 @@ const app = initializeApp({
 });
 
 export const auth = getAuth(app);
+// Local testing only: `VITE_USE_EMULATORS=true npm run dev` talks to the Firebase emulators (firebase.json ports), never to kemko-ca.
+const useEmulators = import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === "true";
+if (useEmulators) connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
 export const authReady = setPersistence(auth, browserLocalPersistence)
   .catch((error) => console.warn("Firebase auth persistence unavailable", error))
   .then(() => auth.authStateReady());
@@ -31,3 +34,8 @@ if (appCheckKey && typeof window !== "undefined") {
 export const functions = getFunctions(app, "us-central1");
 export const db = getFirestore(app);
 export const storage = getStorage(app);
+if (useEmulators) {
+  connectFunctionsEmulator(functions, "127.0.0.1", 5001);
+  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  connectStorageEmulator(storage, "127.0.0.1", 9199);
+}

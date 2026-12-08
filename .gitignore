@@ -50,3 +50,6 @@ storage-debug.log*
 uniqenergy-firestore-export-*.json
 uniqenergy-firestore-export-*.json.tmp
 .lighthouse-*.json
+
+# Local emulator secrets (never committed)
+functions/.secret.local

@@ -24,6 +24,9 @@
     },
     "auth": {
       "port": 9099
+    },
+    "functions": {
+      "port": 5001
     }
   },
   "hosting": {
@@ -71,6 +74,42 @@
       },
       {
         "source": "/profile/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/contact-inbox",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/contact-inbox/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/users",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/users/**",
         "headers": [
           {
             "key": "X-Robots-Tag",

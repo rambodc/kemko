@@ -1,5 +1,5 @@
 // Profile mini app (every signed-in user): each person's own profile photo, and nothing else.
-// A person's name and email are changed only by a super admin (User Access); the password is changed in the browser with Firebase Auth.
+// A person's name and email are changed only by a super admin (Users); the password is changed in the browser with Firebase Auth.
 // These callables always act on the caller's own uid. They never take a uid, so nobody can read or change another person's photo.
 // The full photo (256px JPEG) lives in Storage at profile-photos/{uid}/; a 96px thumbnail is kept on users/{uid}.photo for lists and the header.
 import { onCall } from "firebase-functions/v2/https";

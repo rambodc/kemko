@@ -46,6 +46,7 @@
 .portal-root[data-theme="dark"] .portal-status.error{color:#ffb4af}
 .portal-status.success{background:color-mix(in srgb,var(--portal-teal) 16%,transparent);color:var(--portal-teal)}
 .portal-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 16px}
+.portal-lead + .portal-toolbar{margin-top:18px}
 .portal-toolbar form{display:flex;gap:8px;flex:1;max-width:460px}
 .portal-toolbar form button,.portal-row button,.portal-text-button,.portal-logout{padding:0 16px;font-weight:700}
 .portal-segment{display:flex;padding:4px;border:1px solid var(--portal-line);border-radius:999px;background:var(--portal-panel-solid)}

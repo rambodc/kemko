@@ -7,7 +7,7 @@ Everyone who is signed in has Profile. Route `/profile`, guarded by `RequireMini
 One page, `src/profile/ProfileApp.tsx`, inside `PageShell`.
 
 - Photo: upload JPEG, PNG, or WebP up to 5 MB. The browser crops a 256px JPEG and a 96px thumbnail (`src/profile/avatar.ts`) and calls `setMyPhoto`. Remove calls `removeMyPhoto`. The full photo is loaded with `getMyPhoto`.
-- Details: first name, last name, and email. Read-only. A super admin changes them in User Access.
+- Details: first name, last name, and email. Read-only. A super admin changes them in Users. The role is shown too.
 - Change password: current, new, and confirm. The browser uses Firebase Auth `reauthenticateWithCredential` and `updatePassword` (`src/profile/password.ts`). Passwords never reach Cloud Functions.
 - Log out.
 
@@ -18,7 +18,7 @@ No collection of its own. The photo thumbnail and path live on the shared user r
 - `photo.thumb` — data URL of the 96px JPEG, or the field is cleared
 - `photo.path` — Storage path of the full JPEG
 
-`getAccess` returns `profile` (`firstName`, `lastName`, `email`, `photo` thumbnail) for the header and this page. Names and email are written only by User Access.
+`getAccess` returns `profile` (`firstName`, `lastName`, `email`, `photo` thumbnail) for the header and this page. Names, email and role are written only by the Users mini app.
 
 ## Storage
 
@@ -31,4 +31,4 @@ No collection of its own. The photo thumbnail and path live on the shared user r
 
 ## Connections
 
-User Access creates the `users/{uid}` record and is the only place that changes name or email. The account bar on every private page shows `profile.firstName` and the theme switch. The dashboard tile order comes from `functions/miniApps.js`.
+The Users mini app creates the `users/{uid}` record and is the only place that changes name, email or role. The account bar on every private page shows `profile.firstName` and the theme switch. The dashboard tile order comes from `functions/miniApps.js`.

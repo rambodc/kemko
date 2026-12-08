@@ -2,6 +2,20 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     // Profile photos and every other object stay closed to browsers. Callables read and write them.
+    // A future mini app that lets the browser read files should open only its own prefix with
+    // `allow read: if canOpen("<app id>");`, the same access check as firestore.rules.
+    function account() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+    function canOpen(appId) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email != null
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && account().disabled != true
+        && account().email == request.auth.token.email.lower()
+        && (account().type == "super_admin" || (account().type == "staff" && account().miniApps is list && account().miniApps.hasAny([appId])));
+    }
     match /{allPaths=**} {
       allow read, write: if false;
     }

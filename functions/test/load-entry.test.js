@@ -6,4 +6,5 @@ test("the functions entry loads, so a bad export fails before deploy", async () 
   assert.equal(typeof loaded.submitContactInquiry, "function");
   assert.equal(typeof loaded.getAccess, "function");
   assert.equal(typeof loaded.setMyPhoto, "function");
+  for (const name of ["listUsers", "createUser", "updateUser", "setUserDisabled", "sendUserInvite", "listContactInquiries", "archiveContactInquiry", "restoreContactInquiry"]) assert.equal(typeof loaded[name], "function", name);
 });

@@ -1,8 +1,46 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The browser never reads or writes Firestore directly. Cloud Functions (Admin SDK) own all data:
-    // users/{uid} (portal access and profile) and contactInquiries/{id} (public website enquiries).
+    // Cloud Functions (Admin SDK) write every document; the browser never writes Firestore.
+    // The app reads through callables that check access on the server (functions/core.js). These rules repeat the same
+    // checks for direct reads, so a browser can never read more than its account allows:
+    //   super_admin  every mini app
+    //   staff        Profile, plus the mini apps a super admin shared with them in users/{uid}.miniApps
+    // Must match functions/miniApps.js (functions/test/portal.test.js checks the roles and the app ids used here).
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isRole(type) { return type in ["super_admin","staff"]; }
+    // An active account: verified email, a users/{uid} record for that same email, both names, not disabled, a known role.
+    function isActive() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && me().disabled != true
+        && me().email == request.auth.token.email.lower()
+        && me().firstName is string
+        && me().lastName is string
+        && isRole(me().type);
+    }
+    // Whether the signed-in account can open the shareable mini app `appId`.
+    function canOpen(appId) {
+      return isActive() && (me().type == "super_admin" || (me().type == "staff" && me().miniApps is list && me().miniApps.hasAny([appId])));
+    }
+
+    // users/{uid}: everyone can read their own record; accounts that can open the Users mini app can read every record.
+    match /users/{uid} {
+      allow read: if isActive() && (request.auth.uid == uid || canOpen("users"));
+      allow write: if false;
+    }
+
+    // contactInquiries/{id}: website contact-form submissions, written by submitContactInquiry only.
+    match /contactInquiries/{inquiryId} {
+      allow read: if canOpen("contact");
+      allow write: if false;
+    }
+
+    // Everything else stays closed.
     match /{document=**} {
       allow read, write: if false;
     }

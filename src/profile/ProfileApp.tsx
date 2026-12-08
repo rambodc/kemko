@@ -6,11 +6,12 @@ import { useAuth } from "../auth/AuthContext";
 import { previewActive } from "../auth/preview";
 import { PageShell } from "../auth/Shell";
 import Avatar from "../auth/Avatar";
+import { USER_TYPE_LABELS } from "../auth/miniApps";
 import { prepareAvatar } from "./avatar";
 import { checkPasswordChange, passwordErrorMessage } from "./password";
 
 export default function ProfileApp() {
-  const { profile, refreshAccess, logout } = useAuth();
+  const { profile, type, refreshAccess, logout } = useAuth();
   const [full, setFull] = useState<string | null>(null);
   const [photoNotice, setPhotoNotice] = useState("");
   const [photoError, setPhotoError] = useState("");
@@ -90,11 +91,12 @@ export default function ProfileApp() {
     </section>
     <section className="portal-panel">
       <h2>Your details</h2>
-      <p>A super admin sets your name and email.</p>
+      <p>A super admin sets your name, email and role.</p>
       <dl className="portal-facts">
         <div><dt>First name</dt><dd>{profile.firstName}</dd></div>
         <div><dt>Last name</dt><dd>{profile.lastName}</dd></div>
         <div><dt>Email</dt><dd>{profile.email}</dd></div>
+        {type && <div><dt>Role</dt><dd>{USER_TYPE_LABELS[type]}</dd></div>}
       </dl>
     </section>
     </div>

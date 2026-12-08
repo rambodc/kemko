@@ -15,7 +15,7 @@ Private (invite-only, email + password, verified email required): `/signin`, `/d
 
 - `submitContactInquiry` stores `contactInquiries/{id}` and emails `rambodr@uniquem.ca` (`CONTACT_NOTIFY_EMAIL` in `functions/.env`) from `Kemko Website <website@uniquem.ca>`.
 - `getAccess`, `getMyPhoto`, `setMyPhoto`, `removeMyPhoto` back the profile page.
-- Access comes from `users/{auth uid}` = `{ email, firstName, lastName, type: "super_admin" | "staff", miniApps, photo, disabled, ... }`. No record, no access.
+- Access comes from `users/{auth uid}` = `{ email, firstName, lastName, type: "super_admin" | "staff", miniApps, photo, disabled, ... }`. No record, no access. Super admins open every mini app; staff open Profile plus the shared `miniApps` (`functions/miniApps.js`).
 - `RESEND_API_KEY` is a Secret Manager secret in `kemko-ca`. Never put it in a dotenv file.
 - Firestore (nam5) and Storage (US-CENTRAL1) are deny-all to browsers; functions use the Admin SDK.
 - App Check is not enforced yet (`ENFORCE_APP_CHECK=false` in `functions/.env`). To turn it on: create a reCAPTCHA Enterprise key for kemko-ca, register it in Firebase App Check, add `VITE_APPCHECK_SITE_KEY` to the GitHub `Prod` environment, then set `ENFORCE_APP_CHECK=true`.
