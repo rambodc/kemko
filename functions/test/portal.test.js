@@ -71,7 +71,7 @@ test("shared apps open on the server; only super admins manage users", async () 
 });
 
 test("contact inquiries are validated and the inbox view filters them", () => {
-  assert.deepEqual(INQUIRY_TYPES, ["operations", "product", "general", "careers"]);
+  assert.deepEqual(INQUIRY_TYPES, ["operations", "product", "general"]);
   const result = validateInquiry({ inquiryType: "product", productName: "SandWeb", name: "  Pat ", email: "PAT@EXAMPLE.COM", phone: "", company: "Rig Co", message: "Question.", website: "" });
   assert.equal(result.email, "pat@example.com");
   assert.equal(result.archived, false);

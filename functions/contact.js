@@ -2,7 +2,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { HttpsError } from "firebase-functions/v2/https";
 import { email, optional, text } from "./core.js";
 
-export const INQUIRY_TYPES = ["operations", "product", "general", "careers"];
+export const INQUIRY_TYPES = ["operations", "product", "general"];
 
 export function validateInquiry(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new HttpsError("invalid-argument", "The inquiry is invalid.");

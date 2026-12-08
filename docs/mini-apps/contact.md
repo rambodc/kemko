@@ -15,7 +15,7 @@ The public form is not this mini app. It is `/contact-us` in `src/public/PublicS
 
 Written by `validateInquiry` in `functions/contact.js`:
 
-- `schemaVersion` (1), `inquiryType` (`operations`, `product`, `general`, `careers`)
+- `schemaVersion` (1), `inquiryType` (`operations`, `product`, `general`; older stored inquiries may still say `careers`)
 - `name`, `message`, `archived` (false on create), `createdAt`
 - `email` and/or `phone` (at least one), optional `productName`, `company`
 
