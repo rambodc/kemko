@@ -31,7 +31,7 @@
     "path": "/chemicals",
     "nav": "Chemicals",
     "title": "Chemicals | Kemko",
-    "description": "Biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers from Kemko.",
+    "description": "SandWeb sand consolidation, biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers from Kemko.",
     "h1": "Chemical portfolio.",
     "pageType": "CollectionPage",
     "image": "/images/kemko/chemicals-specialty.webp",
@@ -43,6 +43,28 @@
       [
         "Chemicals",
         "/chemicals"
+      ]
+    ]
+  },
+  {
+    "path": "/chemicals/sandweb",
+    "title": "SandWeb Sand Consolidation Chemical & Sand Control | Kemko",
+    "description": "SandWeb is Kemko's sand consolidation chemical for sand control and frac sand flowback. It holds proppant and fines in place in existing wells and fracs.",
+    "h1": "SandWeb",
+    "pageType": "Product",
+    "image": "/images/products/sandweb-tote.webp",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Chemicals",
+        "/chemicals"
+      ],
+      [
+        "SandWeb",
+        "/chemicals/sandweb"
       ]
     ]
   },
@@ -85,21 +107,21 @@
     ]
   },
   {
-    "path": "/careers",
-    "nav": "Careers",
-    "title": "Careers | Kemko",
-    "description": "A close-knit work environment that fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
-    "h1": "Careers at Kemko.",
+    "path": "/sand-control",
+    "nav": "Sand Control",
+    "title": "Sand Control Chemicals for Oil and Gas Wells | Kemko",
+    "description": "Sand control chemicals and sand consolidation for oil and gas wells. Kemko specialists stop sand production so pumps last longer and wells keep producing.",
+    "h1": "Stop sand. Keep producing.",
     "pageType": "WebPage",
-    "image": "/images/kemko/careers-team.webp",
+    "image": "/images/sandweb/step-well.webp",
     "breadcrumbs": [
       [
         "Home",
         "/"
       ],
       [
-        "Careers",
-        "/careers"
+        "Sand Control",
+        "/sand-control"
       ]
     ]
   },

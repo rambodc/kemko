@@ -1,5 +1,26 @@
 [
   {
+    "name": "Sand Control",
+    "products": [
+      {
+        "name": "SandWeb",
+        "paragraphs": [
+          "SandWeb is a liquid sand consolidation chemical for existing producing wells and hydraulic fracturing. It increases the friction between sand particles so sand, proppant and fines consolidate into a web and stay in place, while minimizing the chemical impact on reservoir permeability. A cost-effective alternative to resin-coated sand."
+        ],
+        "points": [
+          "Holds sand, proppant and fines in place",
+          "Supports sand flowback control in fracturing and stimulation",
+          "Helps protect pumps, chokes and surface equipment",
+          "Available in 1000 L totes"
+        ],
+        "slug": "sandweb",
+        "link": "/chemicals/sandweb",
+        "featured": true
+      }
+    ],
+    "slug": "sand-control"
+  },
+  {
     "name": "Biocides",
     "products": [
       {
@@ -48,13 +69,6 @@
           "Kemko’s patented ApHrox is a wireline-safe, inhibited hydrochloric acid (HCl) solution designed to protect metals during operations. The unique inhibitor effectively safeguards a wide range of metals, including aluminum, polished aluminum, copper, and stainless steel, from corrosion. ApHrox can also be used in high-temperature environments, with performance capabilities exceeding 120°C. This advanced formulation ensures safe, efficient, and reliable acid treatments while minimizing the risk of metal degradation during wireline operations."
         ],
         "slug": "aphrox"
-      },
-      {
-        "name": "SandWeb R",
-        "paragraphs": [
-          "Kemko’s SandWeb R is a specialized sand consolidation chemistry designed for use in fracturing operations. It serves as a cost-effective alternative to traditional resin-coated sand, providing enhanced performance and reliable sand control during hydraulic fracturing. SandWeb R effectively consolidates sand particles, improving the stability and efficiency of fracture treatments while reducing operational costs. This innovative product is a trusted solution for optimizing sand management in fracturing applications."
-        ],
-        "slug": "sandweb-r"
       }
     ],
     "slug": "completion-chemicals"

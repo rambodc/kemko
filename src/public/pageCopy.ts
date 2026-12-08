@@ -9,7 +9,6 @@ export const headings = {
   chemicals: { lead: "Specialty chemistry,", rest: "formulated for the field." },
   technology: { lead: "Custom solutions,", rest: "built around your operation." },
   safety: { lead: "Committed to excellence", rest: "in safety." },
-  careers: { lead: "Realize your", rest: "growth potential." },
   locations: { lead: "Closer to the field.", rest: "Ready for what’s next." },
   contact: { lead: "Bring us the challenge.", rest: "We enjoy new challenges." },
 } as const;
@@ -75,11 +74,6 @@ export const safetyCopy = [
 ] as const;
 export const safetyComplianceCopy = "Our clients can confidently evaluate our safety, insurance, quality, and regulatory performance, as we maintain up-to-date compliance data through a variety of safety management systems, including Energy Safety Canada, ComplyWorks, ISNetworld and COR.";
 
-export const careersCopy = [
-  "Realize your growth potential with Kemko. Our close-knit work environment fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
-  "Kemko's success is a direct result of our dedicated employees, whose innovative thinking and leadership drive our industry forward to new heights.",
-] as const;
-
 // Same warehouse network and wording as UniqEnergy's locations page (Kemko uses the same warehouses).
 export const locationsIntro = `These published service points support Alberta drilling fluids programs, with further points in British Columbia and Saskatchewan. ${coverageSentences().join(" ")} Select any address for the map, then call or open directions. The downtown Calgary office is listed on the contact page. The Calgary card on this page is the southeast service point at ${calgaryServicePoint?.address[0] ?? ""}.`;
 
@@ -91,7 +85,8 @@ export const visibleH1ByPath = {
   "/chemicals": plainHeading(headings.chemicals),
   "/technology": plainHeading(headings.technology),
   "/health-safety": plainHeading(headings.safety),
-  "/careers": plainHeading(headings.careers),
+  "/sand-control": "Stop sand. Keep producing.",
+  "/chemicals/sandweb": "SandWeb",
   "/locations": plainHeading(headings.locations),
   "/contact-us": plainHeading(headings.contact),
 } as const;

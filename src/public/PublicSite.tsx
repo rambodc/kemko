@@ -15,7 +15,6 @@ import { functions } from "../core/firebase";
 import {
   aboutCopy,
   capabilityFacts,
-  careersCopy,
   contactLead,
   headings,
   homeEyebrow,
@@ -26,6 +25,12 @@ import {
   safetyCopy,
 } from "./pageCopy";
 import { kemkoCategories } from "./kemkoCatalogue";
+import { sandwebProduct } from "./products";
+import { RouteLink } from "./RouteLink";
+import SandWebLanding from "./sandweb/SandWebLanding";
+import SandControlPage from "./sandcontrol/SandControlPage";
+import { sandControlMedia } from "./sandcontrol/content";
+import { sandwebBenefits } from "./sandweb/content";
 import { applySeo, seoByPath } from "./seo";
 import { mapDirectionsUrl, mapEmbedUrl, servicePoints } from "./servicePoints";
 const TechnologyJourney = lazy(() => import("./scenes/TechnologyJourney"));
@@ -43,7 +48,7 @@ type PublicPage = {
   image: string;
   alt: string;
 };
-// Page order follows the kemko.ca menu: Home, Operations, Chemicals, Technology, Health & Safety, Careers, Locations, Contact Us.
+// Page order follows the kemko.ca menu, with Sand Control where Careers was: Home, Operations, Chemicals, Technology, Health & Safety, Sand Control, Locations, Contact Us.
 const publicPages: PublicPage[] = [
   {
     path: "/operations",
@@ -61,7 +66,7 @@ const publicPages: PublicPage[] = [
     eyebrow: "Chemical portfolio",
     title: headings.chemicals.lead,
     accent: headings.chemicals.rest,
-    summary: "Biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers.",
+    summary: "SandWeb sand consolidation, biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers.",
     image: "/images/kemko/chemicals-specialty.webp",
     alt: "A green liquid splash woven with molecular structures representing Kemko specialty chemistry",
   },
@@ -86,14 +91,14 @@ const publicPages: PublicPage[] = [
     alt: "A green shield with a hard hat and a drop of fluid, surrounded by protective rings",
   },
   {
-    path: "/careers",
-    nav: "Careers",
-    eyebrow: "Careers",
-    title: headings.careers.lead,
-    accent: headings.careers.rest,
-    summary: "A close-knit work environment that fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
-    image: "/images/kemko/careers-team.webp",
-    alt: "A team of glowing figures linked into a growing network",
+    path: "/sand-control",
+    nav: "Sand Control",
+    eyebrow: "Sand Control Specialists",
+    title: "Stop sand.",
+    accent: "Keep producing.",
+    summary: "Sand control for oil and gas wells: keep sand out of the wellbore so pumps last longer.",
+    image: sandControlMedia.posterSmall,
+    alt: "Perforated sand control liner running through fractured formation rock",
   },
   {
     path: "/locations",
@@ -116,8 +121,14 @@ const publicPages: PublicPage[] = [
     alt: "Kemko globe mark with a soft green glow",
   },
 ];
-const publicPaths = new Set(publicPages.map((page) => page.path));
-const validPath = (value: string) => (value === "/" || publicPaths.has(value) ? value : "/");
+const SANDWEB_PATH = sandwebProduct.path;
+/** Old URLs that now live elsewhere. Hosting also 301s these (firebase.json). */
+const movedPaths: Record<string, string> = { "/careers": "/sand-control" };
+const publicPaths = new Set([...publicPages.map((page) => page.path), SANDWEB_PATH]);
+const validPath = (value: string) => {
+  const path = movedPaths[value] ?? value;
+  return path === "/" || publicPaths.has(path) ? path : "/";
+};
 const pageByPath = (path: string) => publicPages.find((page) => page.path === path)!;
 
 
@@ -149,31 +160,6 @@ function Reveal({
     >
       {children}
     </motion.div>
-  );
-}
-function RouteLink({
-  to,
-  navigate,
-  children,
-  className = "",
-}: {
-  to: string;
-  navigate: (path: string) => void;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <a
-      className={className}
-      href={to}
-      onClick={(event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        navigate(to);
-      }}
-    >
-      {children}
-    </a>
   );
 }
 function RouteButton({
@@ -227,7 +213,7 @@ function Header({
       </a>
       <nav className="nav-pill" aria-label="Primary navigation">
         {primary.map((item) => {
-          const active = path === item.path;
+          const active = path === item.path || path.startsWith(`${item.path}/`);
           return (
             <a
               key={item.path}
@@ -336,12 +322,44 @@ function Hero() {
   );
 }
 
+/** Home: SandWeb, the headline product, right under the hero. */
+function SandWebFeature({ navigate }: { navigate: (path: string) => void }) {
+  return (
+    <section className="sandweb-feature" aria-labelledby="sandweb-feature-title">
+      <div className="sandweb-feature-inner section-wide">
+        <Reveal className="sandweb-feature-visual">
+          <RouteLink to={SANDWEB_PATH} navigate={navigate} className="sandweb-feature-tote">
+            <img src={sandwebProduct.image} alt={sandwebProduct.alt} width={1024} height={1024} loading="lazy" decoding="async" />
+          </RouteLink>
+          <span className="sandweb-feature-badge">{sandwebProduct.packaging}</span>
+        </Reveal>
+        <Reveal className="sandweb-feature-copy">
+          <span className="eyebrow">Featured product · Sand control</span>
+          <h2 id="sandweb-feature-title">SandWeb.<br /><em>Sand stays down. Oil flows.</em></h2>
+          <p>{sandwebProduct.teaser} A cost-effective alternative to resin-coated sand, for stimulation of existing producing wells and for hydraulic fracturing.</p>
+          <ul className="sandweb-feature-benefits">
+            {sandwebBenefits.map((benefit) => <li key={benefit.title}><strong>{benefit.title}</strong><span>{benefit.copy}</span></li>)}
+          </ul>
+          <div className="sandweb-feature-actions">
+            <RouteButton to={SANDWEB_PATH} navigate={navigate}>Explore SandWeb</RouteButton>
+            <RouteLink to="/sand-control" navigate={navigate} className="sandweb-feature-link">Sand control <b aria-hidden="true">↗</b></RouteLink>
+            <RouteLink to="/contact-us" navigate={navigate} className="sandweb-feature-link">Talk to our team <b aria-hidden="true">↗</b></RouteLink>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const categoryCountWord = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][kemkoCategories.length] ?? String(kemkoCategories.length);
+
 function Home({ navigate }: { navigate: (path: string) => void }) {
   const [operations, chemicals, ...rest] = publicPages;
   const cards = rest.map((page) => (page.path === "/contact-us" ? { ...page, image: "/images/kemko/contact-globe.webp", alt: "Kemko globe mark with a soft green glow" } : page));
   return (
     <main id="main">
       <Hero />
+      <SandWebFeature navigate={navigate} />
       <section
         className="home-features section-wide"
         aria-label="Operations and chemicals"
@@ -379,7 +397,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       <section className="home-chemicals section-wide" aria-labelledby="home-chemicals-title">
         <Reveal className="overview-heading">
           <span className="eyebrow">Chemical categories</span>
-          <h2 id="home-chemicals-title">Seven categories.<br /><em>One specialty chemistry partner.</em></h2>
+          <h2 id="home-chemicals-title">{categoryCountWord} categories.<br /><em>One specialty chemistry partner.</em></h2>
         </Reveal>
         <div className="chemical-category-grid">
           {kemkoCategories.map((category, index) => (
@@ -514,16 +532,17 @@ function ChemicalsPage({ navigate }: { navigate: (path: string) => void }) {
           </Reveal>
           <div className="chemical-products">
             {category.products.map((product, index) => (
-              <Reveal className="chemical-product" key={`${category.slug}-${product.slug}`}>
+              <Reveal className={`chemical-product${product.featured ? " chemical-product-featured" : ""}`} key={`${category.slug}-${product.slug}`}>
                 <div className="chemical-product-head">
                   <span className="chemical-product-index">{String(index + 1).padStart(2, "0")}</span>
                   <small>{category.name}</small>
                   <h3>{product.name}</h3>
+                  {product.featured && <img className="chemical-product-image" src={sandwebProduct.image} alt={sandwebProduct.alt} width={1024} height={1024} loading="lazy" decoding="async" />}
                 </div>
                 <div className="chemical-product-body">
                   {product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {product.points && <ul className="chemical-product-points">{product.points.map((point) => <li key={point}>{point}</li>)}</ul>}
-                  <RouteLink to="/contact-us" navigate={navigate} className="text-link">For more information please contact a member of our sales team <b>↗</b></RouteLink>
+                  {product.link ? <RouteLink to={product.link} navigate={navigate} className="text-link">Explore {product.name} <b>↗</b></RouteLink> : <RouteLink to="/contact-us" navigate={navigate} className="text-link">For more information please contact a member of our sales team <b>↗</b></RouteLink>}
                 </div>
               </Reveal>
             ))}
@@ -598,33 +617,6 @@ function SafetyPage({ navigate }: { navigate: (path: string) => void }) {
   );
 }
 
-function CareersPage({ navigate }: { navigate: (path: string) => void }) {
-  const page = pageByPath("/careers");
-  return (
-    <main id="main" className="standalone-page about-page careers-page">
-      <Breadcrumbs path="/careers" navigate={navigate} />
-      <section className="about-hero careers-hero">
-        <div className="about-hero-media">
-          <motion.img initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} src={page.image} alt={page.alt} />
-        </div>
-        <motion.div className="standalone-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-          <span className="page-label">Careers</span>
-          <PageHeading page={page} />
-        </motion.div>
-      </section>
-      <section className="contact-careers" id="careers">
-        <div className="contact-careers-grid" aria-hidden="true" />
-        <Reveal>
-          <span className="eyebrow">Careers at Kemko</span>
-          <h2>Innovative thinking.<br /><em>Leadership that drives us forward.</em></h2>
-          {careersCopy.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <RouteButton to="/contact-us" navigate={navigate}>Introduce yourself</RouteButton>
-        </Reveal>
-      </section>
-    </main>
-  );
-}
-
 function TechnologyPage({ navigate }: { navigate: (path: string) => void }) {
   return (
     <main id="main" className="standalone-page technology-page">
@@ -641,7 +633,8 @@ function PublicRoute({ path, navigate }: { path: string; navigate: (path: string
   if (path === "/chemicals") return <ChemicalsPage navigate={navigate} />;
   if (path === "/technology") return <TechnologyPage navigate={navigate} />;
   if (path === "/health-safety") return <SafetyPage navigate={navigate} />;
-  if (path === "/careers") return <CareersPage navigate={navigate} />;
+  if (path === "/sand-control") return <SandControlPage navigate={navigate} />;
+  if (path === SANDWEB_PATH) return <SandWebLanding navigate={navigate} />;
   if (path === "/locations") return <LocationsPage navigate={navigate} />;
   return <ContactPage navigate={navigate} />;
 }
@@ -716,7 +709,7 @@ function ContactPage({ navigate }: { navigate: (path: string) => void }) {
         </Reveal>
         <Reveal>
           <form ref={formRef} className="contact-inquiry-form" onSubmit={submit} noValidate>
-            <fieldset><legend>Inquiry type</legend><div className="contact-type-picker">{[["operations", "Operations"], ["product", "Product"], ["general", "General"], ["careers", "Careers"]].map(([value, label]) => <label className={form.inquiryType === value ? "active" : ""} key={value}><input type="radio" name="inquiryType" value={value} checked={form.inquiryType === value} onChange={() => chooseType(value)} />{label}</label>)}</div></fieldset>
+            <fieldset><legend>Inquiry type</legend><div className="contact-type-picker">{[["operations", "Operations"], ["product", "Product"], ["general", "General"]].map(([value, label]) => <label className={form.inquiryType === value ? "active" : ""} key={value}><input type="radio" name="inquiryType" value={value} checked={form.inquiryType === value} onChange={() => chooseType(value)} />{label}</label>)}</div></fieldset>
             <label>Name<input value={form.name} onChange={(e) => setField("name", e.target.value)} maxLength={100} aria-invalid={Boolean(errors.name)} /><small>{errors.name}</small></label>
             <label>Email<input type="email" value={form.email} onChange={(e) => setField("email", e.target.value)} maxLength={200} aria-invalid={Boolean(errors.email)} /><small>{errors.email}</small></label>
             <label>Phone <span>Optional</span><input type="tel" value={form.phone} onChange={(e) => setField("phone", e.target.value)} maxLength={40} /></label>

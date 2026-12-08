@@ -38,6 +38,13 @@
     ],
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/careers",
+        "destination": "/sand-control",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",

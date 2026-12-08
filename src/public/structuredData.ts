@@ -11,6 +11,10 @@ export type SeoRouteInput = {
   image: string;
   breadcrumbs: [string, string][];
   faqs?: SeoFaq[];
+  /** Service JSON-LD (sand control and SandWeb pages). */
+  service?: { name: string; serviceType: string; description: string };
+  /** VideoObject JSON-LD for a film that plays on the page. */
+  video?: { name: string; description: string; contentUrl: string; thumbnailUrl: string; uploadDate: string; duration: string };
 };
 
 type SiteFacts = {
@@ -149,6 +153,19 @@ export function buildStructuredData({
         };
       }),
     };
+  }
+  if (route.service) {
+    graph.push({
+      "@type": "Service",
+      "@id": `${url}#service`,
+      ...route.service,
+      provider: { "@id": organization["@id"] },
+      areaServed: organization.areaServed,
+      url,
+    });
+  }
+  if (route.video) {
+    graph.push({ "@type": "VideoObject", "@id": `${url}#video`, ...route.video, publisher: { "@id": organization["@id"] } });
   }
   if (route.breadcrumbs.length) {
     graph.push({

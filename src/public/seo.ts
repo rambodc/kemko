@@ -1,6 +1,9 @@
 import routeData from "./seo-routes.json" with { type: "json" };
 import { servicePoints } from "./servicePoints.ts";
 import { buildStructuredData, type SeoFaq, type SeoRouteInput } from "./structuredData.ts";
+import { sandwebProduct } from "./products.ts";
+import { sandwebFaqs, sandwebService, sandwebVideo } from "./sandweb/content.ts";
+import { sandControlFaqs, sandControlService, sandControlVideo } from "./sandcontrol/content.ts";
 
 export const SITE = {
   name: "Kemko",
@@ -16,7 +19,12 @@ export const SITE = {
 
 export type { SeoFaq };
 export type SeoRoute = SeoRouteInput;
-export const seoRoutes = routeData as SeoRoute[];
+/** FAQ, Service and VideoObject data shared with the visible copy of the sand control and SandWeb pages. */
+const enrich: Record<string, Partial<SeoRoute>> = {
+  "/sand-control": { faqs: [...sandControlFaqs], service: sandControlService, video: sandControlVideo },
+  [sandwebProduct.path]: { faqs: [...sandwebFaqs], service: sandwebService, video: sandwebVideo },
+};
+export const seoRoutes = (routeData as SeoRoute[]).map((route) => ({ ...route, ...enrich[route.path] }));
 export const seoByPath = new Map(seoRoutes.map((route) => [route.path, route]));
 export function faqsFor(route?: SeoRoute): SeoFaq[] | undefined {
   if (!route) return undefined;
@@ -29,7 +37,7 @@ export function faqsFor(route?: SeoRoute): SeoFaq[] | undefined {
 }
 
 export function structuredData(route: SeoRoute) {
-  return buildStructuredData({ site: SITE, route, products: [], servicePoints, faqs: faqsFor(route) });
+  return buildStructuredData({ site: SITE, route, products: [sandwebProduct], servicePoints, faqs: faqsFor(route) });
 }
 
 const absolute = (path: string) => `${SITE.origin}${path}`;

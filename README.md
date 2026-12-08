@@ -8,7 +8,7 @@ Design, layout and portal are adapted from the UniqEnergy site with an emerald t
 
 ## Pages
 
-Public: `/`, `/operations`, `/chemicals`, `/technology`, `/health-safety`, `/careers`, `/locations`, `/contact-us`.
+Public: `/`, `/operations`, `/chemicals`, `/chemicals/sandweb`, `/technology`, `/health-safety`, `/sand-control`, `/locations`, `/contact-us`. `/careers` redirects to `/sand-control`. See [docs/public-site.md](docs/public-site.md).
 Private (invite-only, email + password, verified email required): `/signin`, `/dashboard` (redirects to `/profile`), `/profile`.
 
 ## Backend
@@ -17,7 +17,7 @@ Private (invite-only, email + password, verified email required): `/signin`, `/d
 - `getAccess`, `getMyPhoto`, `setMyPhoto`, `removeMyPhoto` back the profile page.
 - Access comes from `users/{auth uid}` = `{ email, firstName, lastName, type: "super_admin" | "staff", miniApps, photo, disabled, ... }`. No record, no access. Super admins open every mini app; staff open Profile plus the shared `miniApps` (`functions/miniApps.js`).
 - `RESEND_API_KEY` is a Secret Manager secret in `kemko-ca`. Never put it in a dotenv file.
-- Firestore (nam5) and Storage (US-CENTRAL1) are deny-all to browsers; functions use the Admin SDK.
+- Firestore (nam5) and Storage (US-CENTRAL1) are deny-all to browsers; functions use the Admin SDK. The one exception is the public Sand Control film and posters in Storage at `media/sand-control/`, served through Firebase download-token URLs (no rule change).
 - App Check is not enforced yet (`ENFORCE_APP_CHECK=false` in `functions/.env`). To turn it on: create a reCAPTCHA Enterprise key for kemko-ca, register it in Firebase App Check, add `VITE_APPCHECK_SITE_KEY` to the GitHub `Prod` environment, then set `ENFORCE_APP_CHECK=true`.
 
 ## Local development
