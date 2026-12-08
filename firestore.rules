@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The browser never reads or writes Firestore directly. Cloud Functions (Admin SDK) own all data:
+    // users/{uid} (portal access and profile) and contactInquiries/{id} (public website enquiries).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

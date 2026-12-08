@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Biocides",
+    "products": [
+      {
+        "name": "UniCide G15",
+        "paragraphs": [
+          "UniCide-G15 is a fast-acting, highly effective biocide designed to target and eliminate all oil field bacterial life forms, including the most damaging sulfate-reducing bacteria (SRB) colonies. With its broad-spectrum biocidal activity and persistent effectiveness across a wide temperature range, UniCide-G15 is ideal for a variety of oil field applications. Unlike many biocides that rely on formaldehyde as a backbone and require activation to release formaldehyde for activity, UniCide-G15 is free from formaldehyde in its molecular structure, offering a safer and more straightforward solution for controlling bacterial growth without the need for additional activation steps."
+        ],
+        "slug": "unicide-g15"
+      }
+    ],
+    "slug": "biocides"
+  },
+  {
+    "name": "Cleaners",
+    "products": [
+      {
+        "name": "Kemsol",
+        "paragraphs": [
+          "Kemsol is a robust solvent-based degreaser, ideal for tackling heavy oil clean-ups. Engineered for demanding industrial applications, Kemsol efficiently breaks down and removes stubborn oil residues, ensuring thorough cleaning in challenging environments. Its powerful formula makes it an essential solution for maintaining cleanliness and safety in heavy-duty oil field operations."
+        ],
+        "slug": "kemsol"
+      },
+      {
+        "name": "Targon",
+        "paragraphs": [
+          "Targon is a versatile and powerful all-round cleaner and degreaser, specifically designed for oil field applications. Unlike traditional harsh chemical solvent-based degreasers, Targon is organically based, ensuring a safer and more environmentally friendly alternative. It effectively tackles tough grease and grime, making it an essential tool for maintaining clean and efficient operations in demanding industrial environments."
+        ],
+        "slug": "targon"
+      }
+    ],
+    "slug": "cleaners"
+  },
+  {
+    "name": "Completion Chemicals",
+    "products": [
+      {
+        "name": "ApHrox Syn",
+        "paragraphs": [
+          "Kemko’s patented ApHrox Syn is a wireline-safe, low pH organic salt designed as a safer alternative to traditional mineral and organic acids. This advanced formulation is gentle on most metals, including aluminum, polished aluminum, copper, and stainless steel, offering reliable protection during operations. ApHrox Syn is non-irritating to skin, phosphate-free, and biodegradable, making it an environmentally responsible choice. Can also be used for high-temperature applications exceeding 120°C, ApHrox Syn ensures effective performance while prioritizing safety and sustainability in the field."
+        ],
+        "slug": "aphrox-syn"
+      },
+      {
+        "name": "ApHrox",
+        "paragraphs": [
+          "Kemko’s patented ApHrox is a wireline-safe, inhibited hydrochloric acid (HCl) solution designed to protect metals during operations. The unique inhibitor effectively safeguards a wide range of metals, including aluminum, polished aluminum, copper, and stainless steel, from corrosion. ApHrox can also be used in high-temperature environments, with performance capabilities exceeding 120°C. This advanced formulation ensures safe, efficient, and reliable acid treatments while minimizing the risk of metal degradation during wireline operations."
+        ],
+        "slug": "aphrox"
+      },
+      {
+        "name": "SandWeb R",
+        "paragraphs": [
+          "Kemko’s SandWeb R is a specialized sand consolidation chemistry designed for use in fracturing operations. It serves as a cost-effective alternative to traditional resin-coated sand, providing enhanced performance and reliable sand control during hydraulic fracturing. SandWeb R effectively consolidates sand particles, improving the stability and efficiency of fracture treatments while reducing operational costs. This innovative product is a trusted solution for optimizing sand management in fracturing applications."
+        ],
+        "slug": "sandweb-r"
+      }
+    ],
+    "slug": "completion-chemicals"
+  },
+  {
+    "name": "Inhibitors",
+    "products": [
+      {
+        "name": "USC-100",
+        "paragraphs": [
+          "USC-100 is a specialized scale inhibitor designed to prevent the formation and deposition of carbonate and sulfate scales in oil field water systems. Highly effective at sub-stoichiometric levels, USC-100 provides reliable protection against calcium carbonate and sulfate scale buildup, helping to maintain the efficiency and integrity of water handling equipment. Its powerful formulation ensures long-lasting scale control, reducing maintenance costs and downtime while optimizing overall system performance in challenging oil field environments."
+        ],
+        "slug": "usc-100"
+      },
+      {
+        "name": "UniWax-T",
+        "paragraphs": [
+          "UniWax-T is a highly effective paraffin wax dispersant and inhibitor, designed to prevent paraffin wax buildup in waxy oil-producing wells and transportation pipelines. This innovative product works by dispersing and inhibiting the formation of wax deposits, ensuring smooth flow and minimizing blockages. For optimal performance, UniWax-T should be injected at temperatures higher than the precipitation temperature of the crude constituent waxes, preventing wax buildup. UniWax-T is an essential solution for maintaining the efficiency and integrity of oil production and pipeline systems."
+        ],
+        "slug": "uniwax-t"
+      }
+    ],
+    "slug": "inhibitors"
+  },
+  {
+    "name": "Lubricants",
+    "products": [
+      {
+        "name": "Elixir",
+        "paragraphs": [
+          "Elixir is a concentrated lubricant that increases the lubricity of all water based fluids including high salt concentrations. Elixir preferentially adsorbs on, and bonds with metal surfaces when present in a water-based fluid thereby vastly improving the fluids lubricity."
+        ],
+        "points": [
+          "Cost effective",
+          "Decreased friction factor",
+          "Tenacious film coverage"
+        ],
+        "slug": "elixir"
+      },
+      {
+        "name": "UniFRaq",
+        "paragraphs": [
+          "UniFRaq Is an anionic synthetic polymer-based friction reducer in a slurry state. The polymer has been specifically treated to achieve total hydration in a short period of time."
+        ],
+        "slug": "unifraq"
+      }
+    ],
+    "slug": "lubricants"
+  },
+  {
+    "name": "Scavengers",
+    "products": [
+      {
+        "name": "Terminox",
+        "paragraphs": [
+          "Kemko’s Terminox is a non-sulfite oxygen scavenger blend designed to reduce the corrosive effects of dissolved oxygen in drilling and completion fluids. By effectively removing soluble oxygen, Terminox helps prevent corrosion and protects critical equipment. It works synergistically with corrosion inhibitors, other scavengers, and biocides to minimize damage to drilling and completion systems, ensuring enhanced performance and extended equipment life. This advanced solution is an essential component for maintaining the integrity of equipment in demanding oil and gas operations."
+        ],
+        "slug": "terminox"
+      },
+      {
+        "name": "U-Scav",
+        "paragraphs": [
+          "Kemko’s U-Scav line of H2S scavengers offers a range of solutions designed to effectively manage hydrogen sulfide (H2S) in drilling, completion, stimulation, and production operations. The product line includes water-soluble triazine-based scavengers, as well as non-triazine and oil-soluble options, providing versatile and reliable choices for various operational needs. U-Scav scavengers are formulated to safely and efficiently neutralize H2S, helping to protect personnel, equipment, and the environment from the harmful effects of this toxic gas during critical oil and gas processes."
+        ],
+        "slug": "u-scav"
+      },
+      {
+        "name": "UniGreen",
+        "paragraphs": [
+          "UniGreen is an advanced bioremediation product designed to immediately sequester hydrocarbon contamination through total encapsulation upon application. This process not only neutralizes contaminants but also mitigates risks associated with fire, vapor explosion, greasy residue, and other undesirable hydrocarbon effects. UniGreen can be safely used in combination with other commercially available bioremediation products or bio-nutrients without the concern of negative interactions. Whether applied to contaminated soil, water, or VOCs, UniGreen delivers effective, reliable results in environmental cleanup efforts."
+        ],
+        "slug": "unigreen"
+      }
+    ],
+    "slug": "scavengers"
+  },
+  {
+    "name": "Stimulation Chemicals",
+    "products": [
+      {
+        "name": "ApHrox Syn",
+        "paragraphs": [
+          "Kemko’s patented ApHrox Syn is a wireline-safe, low pH organic salt designed as a safer alternative to traditional mineral and organic acids. This advanced formulation is gentle on most metals, including aluminum, polished aluminum, copper, and stainless steel, offering reliable protection during operations. ApHrox Syn is non-irritating to skin, phosphate-free, and biodegradable, making it an environmentally responsible choice. Can also be used for high-temperature applications exceeding 120°C, ApHrox Syn ensures effective performance while prioritizing safety and sustainability in the field."
+        ],
+        "slug": "aphrox-syn"
+      },
+      {
+        "name": "UniVive Ox",
+        "paragraphs": [
+          "One of the drawbacks of polymer flood is its solubility behavior which over time leads to the build-up of polymer-oil mass at the near wellbore area causing formation damage with varying degree of severity. These highly stable elastic masses are highly stable and tenacious which makes simple washing an inefficient treatment option. Also, the polymers used in the polymer flood, mainly of polyacrylamide type, are chemically stable and typical acid treatment fails to breakdown their gel structure.",
+          "UniVive-Ox is a unique treatment designed to break the polymeric gel deposits around the wellbore. It’s a reviving wash solution that contains a relatively safe combination of oxidative degeneration components and other remedial measures."
+        ],
+        "slug": "univive-ox"
+      },
+      {
+        "name": "UniVive W",
+        "paragraphs": [
+          "UniVive W is a specialized wax and scale control product designed to remove existing wax and scale deposits while preventing their future accumulation. Utilizing a unique chemistry, UniVive W effectively breaks down wax and scale agglomerates, facilitating their removal from surfaces. It also acts as a powerful inhibitor, preventing reaccumulation of these contaminants, ensuring long-term performance and maintaining the efficiency of equipment in oil field operations. Ideal for tackling both wax and scale-related issues, UniVive W helps optimize flow assurance and reduce maintenance requirements."
+        ],
+        "slug": "univive-w"
+      }
+    ],
+    "slug": "stimulation-chemicals"
+  }
+]

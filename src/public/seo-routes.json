@@ -1,0 +1,144 @@
+[
+  {
+    "path": "/",
+    "title": "Advanced Solutions in Specialty Chemicals | Kemko",
+    "description": "Kemko is a proudly Canadian specialty chemicals company designing, formulating, blending, and producing chemicals for the oil and gas industry.",
+    "h1": "Advanced solutions in specialty chemicals.",
+    "pageType": "WebPage",
+    "image": "/brand/kemko/kemko-og-1200x630.png",
+    "breadcrumbs": []
+  },
+  {
+    "path": "/operations",
+    "nav": "Operations",
+    "title": "Operations | Kemko",
+    "description": "Completion, production and stimulation chemistries, water treatment, and drilling fluids, with a collaborative, on-site approach.",
+    "h1": "Chemistries for every stage of the well.",
+    "pageType": "WebPage",
+    "image": "/images/kemko/systems-3d.png",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Operations",
+        "/operations"
+      ]
+    ]
+  },
+  {
+    "path": "/chemicals",
+    "nav": "Chemicals",
+    "title": "Chemicals | Kemko",
+    "description": "Biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers from Kemko.",
+    "h1": "Chemical portfolio.",
+    "pageType": "CollectionPage",
+    "image": "/images/kemko/kemko-liquid.jpg",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Chemicals",
+        "/chemicals"
+      ]
+    ]
+  },
+  {
+    "path": "/technology",
+    "nav": "Technology",
+    "title": "Technology | Kemko",
+    "description": "Your local source for custom chemical solutions, with multiple laboratories and scientists, engineers, and field technicians.",
+    "h1": "Custom solutions and technical expertise.",
+    "pageType": "WebPage",
+    "image": "/images/kemko/technology-3d.png",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Technology",
+        "/technology"
+      ]
+    ]
+  },
+  {
+    "path": "/health-safety",
+    "nav": "Health & Safety",
+    "title": "Health & Safety | Kemko",
+    "description": "The health and safety of our employees and clients is our top priority, supported by a valid COR certification.",
+    "h1": "Health & Safety.",
+    "pageType": "WebPage",
+    "image": "/images/kemko/safety-3d.png",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Health & Safety",
+        "/health-safety"
+      ]
+    ]
+  },
+  {
+    "path": "/careers",
+    "nav": "Careers",
+    "title": "Careers | Kemko",
+    "description": "A close-knit work environment that fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
+    "h1": "Careers at Kemko.",
+    "pageType": "WebPage",
+    "image": "/images/field-engineers.jpg",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Careers",
+        "/careers"
+      ]
+    ]
+  },
+  {
+    "path": "/locations",
+    "nav": "Locations",
+    "title": "Locations | Kemko",
+    "description": "Kemko service points across Alberta, British Columbia, and Saskatchewan, with published addresses and phone numbers.",
+    "h1": "Locations.",
+    "pageType": "WebPage",
+    "image": "/images/kemko/locations-western-canada.webp",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Locations",
+        "/locations"
+      ]
+    ]
+  },
+  {
+    "path": "/contact-us",
+    "nav": "Contact Us",
+    "title": "Contact Us | Kemko",
+    "description": "Contact Kemko at (587) 774-2131. Head office: Suite 1900, 635 - 8th Avenue SW, Calgary, AB T2P 3M3.",
+    "h1": "Contact Us.",
+    "pageType": "ContactPage",
+    "image": "/brand/kemko/kemko-og-1200x630.png",
+    "breadcrumbs": [
+      [
+        "Home",
+        "/"
+      ],
+      [
+        "Contact Us",
+        "/contact-us"
+      ]
+    ]
+  }
+]

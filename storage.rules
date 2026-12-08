@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Profile photos and every other object stay closed to browsers. Callables read and write them.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

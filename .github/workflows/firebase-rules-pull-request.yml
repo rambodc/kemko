@@ -1,0 +1,14 @@
+name: "PR: Firebase Rules"
+on:
+  pull_request:
+    paths: ["firestore.rules", "storage.rules", "firestore.indexes.json", "firebase.json", "package.json", "package-lock.json", ".github/workflows/firebase-rules-pull-request.yml"]
+concurrency: { group: "rules-pr-${{ github.event.pull_request.number }}", cancel-in-progress: true }
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --prefix functions
+      - run: npm test --prefix functions

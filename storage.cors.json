@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["https://kemko-ca.web.app", "https://kemko-ca.firebaseapp.com", "https://kemko.ca", "https://www.kemko.ca", "http://localhost:5173"],
+    "method": ["GET", "HEAD"],
+    "responseHeader": ["Content-Type", "Content-Length", "Content-Range", "ETag"],
+    "maxAgeSeconds": 3600
+  }
+]

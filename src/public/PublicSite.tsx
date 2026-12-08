@@ -1,0 +1,919 @@
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import { httpsCallable } from "firebase/functions";
+import { useNavigate } from "react-router-dom";
+import { functions } from "../core/firebase";
+import {
+  aboutCopy,
+  capabilityFacts,
+  careersCopy,
+  contactLead,
+  headings,
+  homeEyebrow,
+  homeLead,
+  locationsIntro,
+  operationsAreas,
+  safetyComplianceCopy,
+  safetyCopy,
+} from "./pageCopy";
+import { kemkoCategories } from "./kemkoCatalogue";
+import { applySeo, seoByPath } from "./seo";
+import { mapDirectionsUrl, mapEmbedUrl, servicePoints } from "./servicePoints";
+const TechnologyJourney = lazy(() => import("./scenes/TechnologyJourney"));
+const HomeWellScene = lazy(() => import("./scenes/HomeWellScene"));
+const ContactSignalScene = lazy(() => import("./scenes/ContactSignalScene"));
+const PHONE = "tel:+15877742131";
+
+type PublicPage = {
+  path: string;
+  nav: string;
+  eyebrow: string;
+  title: string;
+  accent: string;
+  summary: string;
+  image: string;
+  alt: string;
+};
+// Page order follows the kemko.ca menu: Home, Operations, Chemicals, Technology, Health & Safety, Careers, Locations, Contact Us.
+const publicPages: PublicPage[] = [
+  {
+    path: "/operations",
+    nav: "Operations",
+    eyebrow: "Operations",
+    title: headings.operations.lead,
+    accent: headings.operations.rest,
+    summary: "Completion, production and stimulation chemistries, water treatment, and drilling fluids, with a collaborative, on-site approach.",
+    image: "/images/kemko/systems-3d.png",
+    alt: "Engineered specialty chemistry flowing through a precision wellbore structure",
+  },
+  {
+    path: "/chemicals",
+    nav: "Chemicals",
+    eyebrow: "Chemical portfolio",
+    title: headings.chemicals.lead,
+    accent: headings.chemicals.rest,
+    summary: "Biocides, cleaners, completion, stimulation and production chemicals, inhibitors, lubricants, and scavengers.",
+    image: "/images/kemko/kemko-liquid.jpg",
+    alt: "Deep emerald-green liquid waves representing Kemko specialty chemistry",
+  },
+  {
+    path: "/technology",
+    nav: "Technology",
+    eyebrow: "Custom solutions",
+    title: headings.technology.lead,
+    accent: headings.technology.rest,
+    summary: "Your local source for custom chemical solutions, with multiple laboratories and scientists, engineers, and field technicians.",
+    image: "/images/kemko/technology-3d.png",
+    alt: "Advanced laboratory vessels analyzing a luminous green chemistry sample",
+  },
+  {
+    path: "/health-safety",
+    nav: "Health & Safety",
+    eyebrow: "Health & Safety",
+    title: headings.safety.lead,
+    accent: headings.safety.rest,
+    summary: "The health and safety of our employees and clients is our top priority, supported by a valid COR certification.",
+    image: "/images/kemko/safety-3d.png",
+    alt: "A luminous protective shield surrounding industrial equipment and chemistry",
+  },
+  {
+    path: "/careers",
+    nav: "Careers",
+    eyebrow: "Careers",
+    title: headings.careers.lead,
+    accent: headings.careers.rest,
+    summary: "A close-knit work environment that fosters continuous learning and adaptation in an ever-changing, technology-driven industry.",
+    image: "/images/field-engineers.jpg",
+    alt: "Two field specialists reviewing operating information beside oil and gas equipment",
+  },
+  {
+    path: "/locations",
+    nav: "Locations",
+    eyebrow: "Western Canadian reach",
+    title: headings.locations.lead,
+    accent: headings.locations.rest,
+    summary: "Access to traditional mud storage warehouses across Western Canada, reaching many remote locations.",
+    image: "/images/kemko/locations-western-canada.webp",
+    alt: "Western Canadian prairie and highway network illuminated by connected green location points",
+  },
+  {
+    path: "/contact-us",
+    nav: "Contact Us",
+    eyebrow: "Start a conversation",
+    title: headings.contact.lead,
+    accent: headings.contact.rest,
+    summary: "We want to hear from you. Reach out to our Calgary head office or Grande Prairie blending facility.",
+    image: "/brand/kemko/kemko-og-1200x630.png",
+    alt: "Kemko globe mark",
+  },
+];
+const publicPaths = new Set(publicPages.map((page) => page.path));
+const validPath = (value: string) => (value === "/" || publicPaths.has(value) ? value : "/");
+const pageByPath = (path: string) => publicPages.find((page) => page.path === path)!;
+
+
+function Logo() {
+  return (
+    <span className="logo">
+      <img
+        src="/brand/kemko/kemko-logo-header.png"
+        alt="Kemko"
+      />
+    </span>
+  );
+}
+function Reveal({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+function RouteLink({
+  to,
+  navigate,
+  children,
+  className = "",
+}: {
+  to: string;
+  navigate: (path: string) => void;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      className={className}
+      href={to}
+      onClick={(event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(to);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+function RouteButton({
+  to,
+  navigate,
+  children,
+}: {
+  to: string;
+  navigate: (path: string) => void;
+  children: ReactNode;
+}) {
+  return (
+    <RouteLink className="button-primary" to={to} navigate={navigate}>
+      {children}
+      <b aria-hidden="true">↗</b>
+    </RouteLink>
+  );
+}
+
+function Breadcrumbs({ path, navigate }: { path: string; navigate: (path: string) => void }) {
+  const page = publicPages.find((item) => item.path === path);
+  if (!page) return null;
+  return <nav className="page-breadcrumbs" aria-label="Breadcrumb"><RouteLink to="/" navigate={navigate}>Home</RouteLink><span><b aria-hidden="true">/</b><span aria-current="page">{page.nav}</span></span></nav>;
+}
+
+function Header({
+  path,
+  navigate,
+  onFluidLab,
+}: {
+  path: string;
+  navigate: (path: string) => void;
+  onFluidLab: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    if (open) closeRef.current?.focus();
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
+  const go = (target: string) => {
+    setOpen(false);
+    navigate(target);
+  };
+  const primary = publicPages;
+  return (
+    <header className="site-header">
+      <a className="brand-button" href="/" aria-label="Kemko home" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); go("/"); }}>
+        <Logo />
+      </a>
+      <nav className="nav-pill" aria-label="Primary navigation">
+        {primary.map((item) => {
+          const active = path === item.path;
+          return (
+            <a
+              key={item.path}
+              href={item.path}
+              className={active ? "active" : ""}
+              aria-current={active ? "page" : undefined}
+              onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); go(item.path); }}
+            >
+              {item.nav}
+            </a>
+          );
+        })}
+      </nav>
+      <button className="header-cta" onClick={onFluidLab}>
+        <span>Kemko Account</span>
+        <b aria-hidden="true">↗</b>
+      </button>
+      <button
+        className="menu-trigger"
+        onClick={() => setOpen(true)}
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
+        aria-label="Open menu"
+      >
+        <i />
+        <i />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-navigation"
+            className="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="mobile-menu-top">
+              <Logo />
+              <button
+                ref={closeRef}
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+              >
+                ×
+              </button>
+            </div>
+            <nav aria-label="Mobile navigation">
+              <motion.a href="/" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); go("/"); }}>
+                <span>01</span>Home<b>↗</b>
+              </motion.a>
+              {publicPages.map((item, index) => (
+                <motion.a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); go(item.path); }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.035 }}
+                >
+                  <span>{String(index + 2).padStart(2, "0")}</span>
+                  {item.nav}
+                  <b>↗</b>
+                </motion.a>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+
+function Hero() {
+  return (
+    <section className="hero" id="home">
+      <div className="hero-liquid" aria-hidden="true" />
+      <div className="hero-well">
+        <Suspense fallback={<div className="home-well-scene home-well-fallback" />}><HomeWellScene /></Suspense>
+      </div>
+      <motion.div
+        className="hero-content"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <span className="eyebrow">{homeEyebrow}</span>
+        <h1>
+          <em>{headings.home.lead}</em>
+          <br />
+          {headings.home.rest}
+        </h1>
+        <p>{homeLead}</p>
+      </motion.div>
+      <div className="hero-proof">
+        <small>Designing · Formulating · Blending · Producing</small>
+        <div>
+          {capabilityFacts.map(([value, label]) => (
+            <article key={label}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Home({ navigate }: { navigate: (path: string) => void }) {
+  const [operations, chemicals, ...rest] = publicPages;
+  const cards = rest.map((page) => (page.path === "/contact-us" ? { ...page, image: "/brand/kemko/kemko-globe-512.png", alt: "Kemko globe mark" } : page));
+  return (
+    <main id="main">
+      <Hero />
+      <section
+        className="home-features section-wide"
+        aria-label="Operations and chemicals"
+      >
+        {[operations, chemicals].map((item, index) => (
+          <Reveal
+            className={`feature-story feature-${index + 1}`}
+            key={item.path}
+          >
+            <RouteLink
+              to={item.path}
+              navigate={navigate}
+              className="feature-visual"
+            >
+              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+              <span>0{index + 1}</span>
+            </RouteLink>
+            <div>
+              <span className="eyebrow">{item.eyebrow}</span>
+              <h2>
+                {item.title} <em>{item.accent}</em>
+              </h2>
+              <p>{item.summary}</p>
+              <RouteLink
+                to={item.path}
+                navigate={navigate}
+                className="text-link"
+              >
+                Explore {item.nav.toLowerCase()} <b>↗</b>
+              </RouteLink>
+            </div>
+          </Reveal>
+        ))}
+      </section>
+      <section className="home-chemicals section-wide" aria-labelledby="home-chemicals-title">
+        <Reveal className="overview-heading">
+          <span className="eyebrow">Chemical categories</span>
+          <h2 id="home-chemicals-title">Seven categories.<br /><em>One specialty chemistry partner.</em></h2>
+        </Reveal>
+        <div className="chemical-category-grid">
+          {kemkoCategories.map((category, index) => (
+            <Reveal className="chemical-category-card" key={category.slug}>
+              <RouteLink to={`/chemicals#${category.slug}`} navigate={navigate}>
+                <span className="chemical-category-number">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{category.name}</h3>
+                <p>{[...new Set(category.products.map((product) => product.name))].join(" · ")}</p>
+                <b aria-hidden="true">↗</b>
+              </RouteLink>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <section className="overview section-wide">
+        <Reveal className="overview-heading">
+          <span className="eyebrow">More from Kemko</span>
+          <h2>
+            Ready for every part of the <em>operation.</em>
+          </h2>
+        </Reveal>
+        <div className="overview-grid">
+          {cards.map((item, index) => (
+            <Reveal
+              className={`overview-card overview-card-${index + 1}`}
+              key={item.path}
+            >
+              <RouteLink to={item.path} navigate={navigate}>
+                <div className="overview-image">
+                  <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                  <span>0{index + 3}</span>
+                </div>
+                <div className="overview-copy">
+                  <small>{item.eyebrow}</small>
+                  <h3>{item.nav}</h3>
+                  <p>{item.summary}</p>
+                  <b aria-hidden="true">↗</b>
+                </div>
+              </RouteLink>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function PageHeading({ page }: { page: PublicPage }) {
+  return (
+    <>
+      <span className="eyebrow">{page.eyebrow}</span>
+      <h1>
+        {page.title}
+        <br />
+        <em>{page.accent}</em>
+      </h1>
+      <p>{page.summary}</p>
+    </>
+  );
+}
+
+
+function OperationsPage({ navigate }: { navigate: (path: string) => void }) {
+  const page = pageByPath("/operations");
+  const media = [
+    { image: "/images/kemko/systems-3d.png", alt: "Engineered specialty chemistry flowing through a wellbore structure" },
+    { image: "/images/kemko/kemko-liquid.jpg", alt: "Deep emerald-green liquid representing water treatment chemistry" },
+    { image: "/images/kemko/technology-3d.png", alt: "Laboratory vessels analyzing a drilling fluids sample" },
+  ];
+  return (
+    <main id="main" className="standalone-page about-page operations-page">
+      <Breadcrumbs path="/operations" navigate={navigate} />
+      <section className="about-hero">
+        <div className="about-hero-media">
+          <motion.img initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} src={page.image} alt={page.alt} />
+          <div className="about-five-card" aria-label="Three operating areas">
+            <span>Three operating areas</span>
+            <div>{operationsAreas.map((area) => <i key={area.number}>{area.number}</i>)}</div>
+            <strong>One local specialty chemistry partner</strong>
+          </div>
+        </div>
+        <motion.div className="standalone-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+          <span className="page-label">Operations</span>
+          <PageHeading page={page} />
+        </motion.div>
+      </section>
+      <section className="about-five-intro section-wide">
+        <Reveal><span className="eyebrow">Where we work</span><h2>Completion. Production.<br /><em>Stimulation and beyond.</em></h2></Reveal>
+        <Reveal><p>{aboutCopy}</p></Reveal>
+      </section>
+      <div className="about-pillar-list">
+        {operationsAreas.map((area, index) => (
+          <section className={`about-pillar section-wide ${index % 2 ? "about-pillar-reverse" : ""}`} key={area.number}>
+            <Reveal className="about-pillar-visual"><img src={media[index].image} alt={media[index].alt} loading="lazy" decoding="async" /><span>{area.number}</span></Reveal>
+            <Reveal className="about-pillar-copy">
+              <span className="eyebrow">{area.eyebrow}</span><h2>{area.title}</h2><p>{area.copy}</p>
+              <RouteLink to="/contact-us" navigate={navigate} className="text-link">Contact a member of our sales team <b>↗</b></RouteLink>
+            </Reveal>
+          </section>
+        ))}
+      </div>
+      <section className="about-promise"><div className="about-promise-grid" aria-hidden="true" /><Reveal><span className="eyebrow">Responsive and local</span><h2>Cost-effective, customizable,<br /><em>environmentally friendly chemistry.</em></h2><p>We leverage strategic manufacturing partnerships to offer tailored chemical solutions from around the globe.</p></Reveal></section>
+    </main>
+  );
+}
+
+function ChemicalsPage({ navigate }: { navigate: (path: string) => void }) {
+  const page = pageByPath("/chemicals");
+  return (
+    <main id="main" className="standalone-page systems-page chemicals-page">
+      <Breadcrumbs path="/chemicals" navigate={navigate} />
+      <section className="systems-hero">
+        <div className="systems-backdrop">
+          <img src={page.image} alt={page.alt} fetchPriority="high" decoding="async" />
+        </div>
+        <motion.div className="standalone-copy" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }}>
+          <PageHeading page={page} />
+        </motion.div>
+      </section>
+      <nav className="chemical-category-nav section-wide" aria-label="Chemical categories">
+        {kemkoCategories.map((category, index) => (
+          <a key={category.slug} href={`#${category.slug}`} onClick={(event) => { event.preventDefault(); document.getElementById(category.slug)?.scrollIntoView({ behavior: "smooth" }); }}>
+            <span>{String(index + 1).padStart(2, "0")}</span>{category.name}
+          </a>
+        ))}
+      </nav>
+      {kemkoCategories.map((category, categoryIndex) => (
+        <section className="chemical-category section-wide" id={category.slug} key={category.slug} aria-labelledby={`${category.slug}-title`}>
+          <Reveal className="product-catalogue-heading">
+            <span className="eyebrow">Category {String(categoryIndex + 1).padStart(2, "0")}</span>
+            <h2 id={`${category.slug}-title`}>{category.name}</h2>
+          </Reveal>
+          <div className="chemical-products">
+            {category.products.map((product, index) => (
+              <Reveal className="chemical-product" key={`${category.slug}-${product.slug}`}>
+                <div className="chemical-product-head">
+                  <span className="chemical-product-index">{String(index + 1).padStart(2, "0")}</span>
+                  <small>{category.name}</small>
+                  <h3>{product.name}</h3>
+                </div>
+                <div className="chemical-product-body">
+                  {product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {product.points && <ul className="chemical-product-points">{product.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+                  <RouteLink to="/contact-us" navigate={navigate} className="text-link">For more information please contact a member of our sales team <b>↗</b></RouteLink>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
+
+function SafetyPage({ navigate }: { navigate: (path: string) => void }) {
+  const page = pageByPath("/health-safety");
+  const complianceMarks = [
+    { name: "Energy Safety Canada", status: "Safety platform", image: "/images/compliance/energy-safety-canada.jpg" },
+    { name: "ComplyWorks", status: "Compliance platform", image: "/images/compliance/complyworks.png" },
+    { name: "ISNetworld", status: "Compliance platform", image: "/images/compliance/isnetworld.jpg" },
+    { name: "Certificate of Recognition", status: "Valid COR certification", image: "/images/compliance/cor.jpg" },
+  ];
+  return (
+    <main id="main" className="standalone-page safety-page">
+      <Breadcrumbs path="/health-safety" navigate={navigate} />
+      <section className="safety-hero-new">
+        <img className="safety-hero-image" src={page.image} alt={page.alt} />
+        <div className="safety-hero-grid" aria-hidden="true" />
+        <motion.div className="safety-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="page-label">Health &amp; Safety</div>
+          <span className="eyebrow">{page.eyebrow}</span>
+          <h1>{page.title}<br /><em>{page.accent}</em></h1>
+          <p>{page.summary}</p>
+        </motion.div>
+      </section>
+
+      <section className="safety-commitment section-wide">
+        <Reveal className="safety-section-heading">
+          <span className="eyebrow">Our top priority</span>
+          <h2>Committed to excellence<br /><em>in safety.</em></h2>
+        </Reveal>
+        <Reveal className="safety-commitment-copy">
+          {safetyCopy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </Reveal>
+      </section>
+
+      <section className="safety-compliance">
+        <div className="section-wide">
+          <Reveal className="safety-compliance-heading">
+            <span className="eyebrow">Visible compliance</span>
+            <h2>Recognized systems.<br /><em>Clear standing.</em></h2>
+            <p>{safetyComplianceCopy}</p>
+          </Reveal>
+          <div className="safety-marks">
+            {complianceMarks.map((mark) => (
+              <Reveal className="safety-mark" key={mark.name}>
+                <div><img src={mark.image} alt={`${mark.name} mark`} /></div>
+                <small>{mark.status}</small>
+                <strong>{mark.name}</strong>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="safety-closing">
+        <div className="safety-closing-grid" aria-hidden="true" />
+        <Reveal>
+          <span className="eyebrow">Health, safety and environment</span>
+          <h2>Every employee has<br /><em>a responsibility.</em></h2>
+          <p>Our HSE policies are continually updated to ensure we continue to remain incident-free.</p>
+          <RouteButton to="/contact-us" navigate={navigate}>Talk to our team</RouteButton>
+        </Reveal>
+      </section>
+    </main>
+  );
+}
+
+function CareersPage({ navigate }: { navigate: (path: string) => void }) {
+  const page = pageByPath("/careers");
+  return (
+    <main id="main" className="standalone-page careers-page">
+      <Breadcrumbs path="/careers" navigate={navigate} />
+      <section className="about-hero careers-hero">
+        <div className="about-hero-media">
+          <motion.img initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} src={page.image} alt={page.alt} />
+        </div>
+        <motion.div className="standalone-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+          <span className="page-label">Careers</span>
+          <PageHeading page={page} />
+        </motion.div>
+      </section>
+      <section className="contact-careers" id="careers">
+        <div className="contact-careers-grid" aria-hidden="true" />
+        <Reveal>
+          <span className="eyebrow">Careers at Kemko</span>
+          <h2>Innovative thinking.<br /><em>Leadership that drives us forward.</em></h2>
+          {careersCopy.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <RouteButton to="/contact-us" navigate={navigate}>Introduce yourself</RouteButton>
+        </Reveal>
+      </section>
+    </main>
+  );
+}
+
+function TechnologyPage({ navigate }: { navigate: (path: string) => void }) {
+  return (
+    <main id="main" className="standalone-page technology-page">
+      <Breadcrumbs path="/technology" navigate={navigate} />
+      <Suspense fallback={<div className="technology-hero-new" />}>
+        <TechnologyJourney />
+      </Suspense>
+    </main>
+  );
+}
+
+function PublicRoute({ path, navigate }: { path: string; navigate: (path: string) => void }) {
+  if (path === "/operations") return <OperationsPage navigate={navigate} />;
+  if (path === "/chemicals") return <ChemicalsPage navigate={navigate} />;
+  if (path === "/technology") return <TechnologyPage navigate={navigate} />;
+  if (path === "/health-safety") return <SafetyPage navigate={navigate} />;
+  if (path === "/careers") return <CareersPage navigate={navigate} />;
+  if (path === "/locations") return <LocationsPage navigate={navigate} />;
+  return <ContactPage navigate={navigate} />;
+}
+
+
+function ContactPage({ navigate }: { navigate: (path: string) => void }) {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [form, setForm] = useState({ inquiryType: "operations", name: "", email: "", phone: "", company: "", productName: "", message: "", website: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitState, setSubmitState] = useState<"idle" | "pending" | "success" | "error">("idle");
+  const setField = (field: string, value: string) => {
+    setForm((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: "" }));
+    if (submitState !== "pending") setSubmitState("idle");
+  };
+  const chooseType = (inquiryType: string) => {
+    setField("inquiryType", inquiryType);
+    setErrors({});
+  };
+  const validate = () => {
+    const next: Record<string, string> = {};
+    if (form.name.trim().length < 2) next.name = "Enter your name.";
+    const email = form.email.trim();
+    const phone = form.phone.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Enter a valid email address.";
+    if (!email && !phone) next.email = "Enter an email address or a phone number.";
+    if (form.message.trim().length < 10) next.message = "Tell us a little more about your inquiry.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitState === "pending" || !validate()) return;
+    setSubmitState("pending");
+    try {
+      const send = httpsCallable(functions, "submitContactInquiry");
+      await send(form);
+      setForm({ inquiryType: form.inquiryType, name: "", email: "", phone: "", company: "", productName: "", message: "", website: "" });
+      setSubmitState("success");
+    } catch {
+      setSubmitState("error");
+    }
+  };
+  return (
+    <main id="main" className="standalone-page contact-page">
+      <Breadcrumbs path="/contact-us" navigate={navigate} />
+      <section className="contact-hero-new">
+        <div className="contact-signal-scene">
+          <Suspense fallback={<div className="contact-scene-fallback" />}><ContactSignalScene /></Suspense>
+        </div>
+        <motion.div className="contact-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="page-label">Contact Us</div>
+          <span className="eyebrow">Start a conversation</span>
+          <h1>{headings.contact.lead}<br /><em>{headings.contact.rest}</em></h1>
+          <p>{contactLead}</p>
+          <button className="button-primary" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth" })}>Start an inquiry <b aria-hidden="true">↘</b></button>
+        </motion.div>
+      </section>
+
+      <section className="contact-direct section-wide">
+        <Reveal><small>Direct line</small><a href={PHONE}>(587) 774-2131</a><p>Connect with the Calgary team.</p></Reveal>
+        <Reveal><small>Blending facility</small><address>Building #102 57, 721071 RR53<br />Grande Prairie, AB</address><a href="tel:+12506168592">(250) 616-8592</a></Reveal>
+        <Reveal><small>Head office</small><address>Suite 1900, 635 – 8th Avenue SW<br />Calgary, AB T2P 3M3</address></Reveal>
+      </section>
+
+      <section className="contact-form-section section-wide">
+        <Reveal className="contact-form-intro">
+          <span className="eyebrow">Tell us where to begin</span>
+          <h2>One form.<br /><em>The right conversation.</em></h2>
+          <p>Choose the type of inquiry and share enough context for our team to understand what you need.</p>
+          <div className="contact-flow" aria-hidden="true"><span>Send</span><i /><span>Review</span><i /><span>Connect</span></div>
+        </Reveal>
+        <Reveal>
+          <form ref={formRef} className="contact-inquiry-form" onSubmit={submit} noValidate>
+            <fieldset><legend>Inquiry type</legend><div className="contact-type-picker">{[["operations", "Operations"], ["product", "Product"], ["general", "General"], ["careers", "Careers"]].map(([value, label]) => <label className={form.inquiryType === value ? "active" : ""} key={value}><input type="radio" name="inquiryType" value={value} checked={form.inquiryType === value} onChange={() => chooseType(value)} />{label}</label>)}</div></fieldset>
+            <label>Name<input value={form.name} onChange={(e) => setField("name", e.target.value)} maxLength={100} aria-invalid={Boolean(errors.name)} /><small>{errors.name}</small></label>
+            <label>Email<input type="email" value={form.email} onChange={(e) => setField("email", e.target.value)} maxLength={200} aria-invalid={Boolean(errors.email)} /><small>{errors.email}</small></label>
+            <label>Phone <span>Optional</span><input type="tel" value={form.phone} onChange={(e) => setField("phone", e.target.value)} maxLength={40} /></label>
+            <label>Company <span>Optional</span><input value={form.company} onChange={(e) => setField("company", e.target.value)} maxLength={120} /></label>
+            <label>Product <span>Optional</span><input value={form.productName} onChange={(e) => setField("productName", e.target.value)} maxLength={120} /></label>
+            <label className="contact-message">Message<textarea value={form.message} onChange={(e) => setField("message", e.target.value)} maxLength={3000} rows={6} aria-invalid={Boolean(errors.message)} /><small>{errors.message}</small></label>
+            <label className="contact-honeypot" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setField("website", e.target.value)} /></label>
+            <button className="button-primary" disabled={submitState === "pending"}>{submitState === "pending" ? "Sending…" : "Send inquiry"}<b aria-hidden="true">↗</b></button>
+            <div className={`contact-form-status ${submitState}`} role="status" aria-live="polite">{submitState === "success" && "Thank you. Your inquiry has been received."}{submitState === "error" && "We couldn’t send your inquiry. Please try again or contact us directly."}</div>
+          </form>
+        </Reveal>
+      </section>
+
+    </main>
+  );
+}
+
+function LocationsPage({ navigate }: { navigate: (path: string) => void }) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const reduce = useReducedMotion();
+  return (
+    <main id="main" className="standalone-page locations-page">
+      <Breadcrumbs path="/locations" navigate={navigate} />
+      <section className="locations-hero">
+        <img src="/images/locations-western-canada.webp" alt="" fetchPriority="high" />
+        <div className="locations-hero-shade" />
+        <motion.div className="locations-hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="page-label">Locations</div>
+          <span className="eyebrow">Western Canadian reach</span>
+          <h1>{headings.locations.lead}<br /><em>{headings.locations.rest}</em></h1>
+          <p>Choose a location to view it on the map, connect by phone, or open directions in Google Maps.</p>
+          <button className="button-primary" onClick={() => document.getElementById("location-directory")?.scrollIntoView({ behavior: "smooth" })}>Find a location <b aria-hidden="true">↘</b></button>
+        </motion.div>
+        <div className="locations-hero-proof" aria-hidden="true"><span>11 service points</span><i /><span>3 provinces</span><i /><span>One connected network</span></div>
+      </section>
+
+      <section className="locations-intro section-wide">
+        <Reveal>
+          <span className="eyebrow">Where to find us</span>
+          <h2>Regional access.<br /><em>Direct connections.</em></h2>
+        </Reveal>
+        <Reveal><p>{locationsIntro}</p></Reveal>
+      </section>
+
+      <section className="locations-directory section-wide" id="location-directory">
+        <div className="location-list" aria-label="Location directory">
+          {servicePoints.map((location, index) => {
+            const active = location.id === selectedId;
+            const panelId = `location-map-${location.id}`;
+            return (
+              <Reveal className={`location-card${active ? " active" : ""}`} key={location.id}>
+                <button className="location-card-trigger" type="button" aria-expanded={active} aria-controls={panelId} onClick={() => setSelectedId(active ? null : location.id)}>
+                  <span className="location-card-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="location-card-summary"><strong>{location.city}</strong><span>{location.address.join(" · ")}</span></span>
+                  <span className="location-card-toggle"><span>{active ? "Hide map" : "View map"}</span><b aria-hidden="true">{active ? "−" : "+"}</b></span>
+                </button>
+                <div className="location-card-contact">
+                  <div className="location-phones">{location.phones.map((phone) => <a key={phone.dial} href={`tel:${phone.dial}`}>{phone.display}</a>)}</div>
+                  <a className="location-directions" href={mapDirectionsUrl(location)} target="_blank" rel="noreferrer" aria-label={`Get directions to ${location.city} in Google Maps`}>Get directions <b aria-hidden="true">↗</b></a>
+                </div>
+                <AnimatePresence initial={false}>
+                  {active && <motion.div id={panelId} className="location-map-panel" initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : .42, ease: [0.22, 1, 0.36, 1] }}>
+                    <div className="location-map-frame">
+                      <iframe src={mapEmbedUrl(location)} title={`Map showing ${location.city} location`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                      <div className="location-map-footer"><address>{location.address.map((line) => <span key={line}>{line}</span>)}</address><a href={mapDirectionsUrl(location)} target="_blank" rel="noreferrer">Open in Google Maps <b aria-hidden="true">↗</b></a></div>
+                    </div>
+                  </motion.div>}
+                </AnimatePresence>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function Footer({
+  navigate,
+  onFluidLab,
+}: {
+  navigate: (path: string) => void;
+  onFluidLab: () => void;
+}) {
+  return (
+    <footer>
+      <div className="footer-main">
+        <div className="footer-brand">
+          <Logo />
+          <p>
+            Advanced solutions in specialty chemicals for the oil and gas
+            industry. Proudly Canadian.
+          </p>
+        </div>
+        <div>
+          <small>Explore</small>
+          {publicPages.slice(0, 3).map((item) => (
+            <RouteLink key={item.path} to={item.path} navigate={navigate}>
+              {item.nav}
+            </RouteLink>
+          ))}
+        </div>
+        <div>
+          <small>Company</small>
+          {publicPages.slice(3).map((item) => (
+            <RouteLink key={item.path} to={item.path} navigate={navigate}>
+              {item.nav}
+            </RouteLink>
+          ))}
+                    <button onClick={onFluidLab}>Kemko Account</button>
+        </div>
+        <div>
+          <small>Get in touch</small>
+          <RouteLink to="/contact-us" navigate={navigate}>
+            Contact Us
+          </RouteLink>
+          <a href={PHONE}>(587) 774-2131</a>
+          <address>
+            Suite 1900, 635 – 8th Avenue SW
+            <br />
+            Calgary, AB T2P 3M3
+          </address>
+        </div>
+      </div>
+      <div className="footer-base">
+        <span>© {new Date().getFullYear()} Kemko</span>
+        <span>Proudly Canadian</span>
+      </div>
+    </footer>
+  );
+}
+
+export default function App() {
+  const portalNavigate = useNavigate();
+  const [path, setPath] = useState(() => {
+    const normalized = validPath(location.pathname);
+    if (normalized !== location.pathname)
+      history.replaceState({}, "", normalized);
+    return normalized;
+  });
+  const pathRef = useRef(path);
+  useEffect(() => {
+    pathRef.current = path;
+  }, [path]);
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }, []);
+  useEffect(() => {
+    const id = location.hash.replace(/^#/, "");
+    requestAnimationFrame(() => {
+      const target = id ? document.getElementById(id) : null;
+      if (target) target.scrollIntoView();
+      else if (path === "/" || publicPaths.has(path)) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    });
+  }, [path]);
+  useEffect(() => {
+    const update = () => {
+      const normalized = validPath(location.pathname);
+      if (normalized !== location.pathname)
+        history.replaceState({}, "", normalized);
+      pathRef.current = normalized;
+      setPath(normalized);
+    };
+    addEventListener("popstate", update);
+    return () => removeEventListener("popstate", update);
+  }, []);
+  const navigate = useCallback((target: string) => {
+    const url = new URL(target, location.origin);
+    const normalized = validPath(url.pathname);
+    const same = pathRef.current === normalized;
+    history.pushState({}, "", normalized + url.search + url.hash);
+    pathRef.current = normalized;
+    setPath(normalized);
+    if (same && url.hash) requestAnimationFrame(() => document.getElementById(url.hash.slice(1))?.scrollIntoView());
+  }, []);
+  const lab = useCallback(() => portalNavigate("/signin"), [portalNavigate]);
+  useEffect(() => {
+    const route = seoByPath.get(path);
+    if (route) applySeo(route);
+  }, [path]);
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header
+        path={path}
+        navigate={navigate}
+        onFluidLab={lab}
+      />
+      {publicPaths.has(path) ? (
+        <PublicRoute path={path} navigate={navigate} />
+      ) : (
+        <Home navigate={navigate} />
+      )}
+      <Footer navigate={navigate} onFluidLab={lab} />
+    </>
+  );
+}
